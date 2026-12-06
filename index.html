@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth h-full bg-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <meta name="theme-color" content="#ffffff">
+    <meta name="background-color" content="#ffffff">
+    <meta name="description" content="PT. Meta Adhya Tirta Umbulan — Badan Usaha Pelaksana Proyek Strategis Nasional KPBU SPAM Umbulan berkapasitas 4.000 liter/detik melalui pipa transmisi 97 KM.">
+
+    <title>META Adhya Tirta Umbulan - Penyaluran Air Bersih 97 KM</title>
+    <link rel="icon" type="image/png" href="images/iconfav.png?v=2">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        document.documentElement.classList.remove('dark');
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        water: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Animasi Aliran Air di Dalam Pipa */
+        @keyframes waterFlowAnim {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 0 80px, 0 0; }
+        }
+
+        @keyframes waterFlowHorizontal {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 80px 0, 0 0; }
+        }
+
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-soft {
+            animation: floatSoft 5s ease-in-out infinite;
+        }
+
+        .water-stream-anim {
+            background-image:
+                linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 2px, transparent 2px, transparent 8px);
+            background-size: 100% 80px, 100% 100%;
+            animation: waterFlowAnim 1.4s linear infinite;
+        }
+
+        /* Mode aliran deras bertekanan tinggi saat auto-scroll aktif */
+        .pipeline-fast-flow .water-stream-anim {
+            animation-duration: 0.35s !important;
+        }
+
+        .water-stream-horizontal {
+            background-image:
+                linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.18) 0px, rgba(255,255,255,0.18) 2px, transparent 2px, transparent 8px);
+            background-size: 80px 100%, 100% 100%;
+            animation: waterFlowHorizontal 1.4s linear infinite;
+        }
+
+        .water-pattern {
+            background-image: radial-gradient(rgba(2, 132, 199, 0.1) 1.25px, transparent 1.25px);
+            background-size: 24px 24px;
+        }
+
+        /* Efek Active Flow pada Rumah Meter saat dilewati air */
+        .rm-node.active-flow .rm-indicator {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            border-color: #bae6fd !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 22px rgba(14, 165, 233, 0.55) !important;
+            transform: translate(-50%, 0) scale(1.08);
+        }
+
+        .rm-node.active-flow .rm-connector {
+            background: linear-gradient(90deg, #0284c7, #38bdf8) !important;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.45) !important;
+        }
+
+        .rm-node.active-flow .rm-card {
+            border-color: #7dd3fc !important;
+            box-shadow: 0 16px 32px -12px rgba(2, 132, 199, 0.18), 0 6px 14px -6px rgba(14, 165, 233, 0.12) !important;
+            background-color: #ffffff !important;
+        }
+
+        .rm-node.active-flow .rm-badge {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #0284c7 !important;
+        }
+
+        .rm-node.active-flow .rm-status-text {
+            color: #0284c7 !important;
+        }
+
+        /* Ping sonar hanya aktif pada titik terdepan yang sedang dicapai air */
+        .rm-node.current-flow .rm-ping {
+            display: inline-flex !important;
+        }
+    </style>
+
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                for (let registration of registrations) {
+                    registration.unregister();
+                }
+            });
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 antialiased bg-white flex flex-col min-h-screen selection:bg-sky-100 selection:text-sky-900">
+
+    
+    
+    
+    <header id="main-navbar" class="sticky top-0 bg-white/85 backdrop-blur-xl border-b border-slate-200/70 h-20 flex items-center justify-between px-5 sm:px-8 lg:px-12 z-50 transition-shadow duration-200">
+        <a href="#" class="flex items-center gap-3.5 group">
+            <div class="w-11 h-11 bg-gradient-to-br from-sky-50 to-white rounded-2xl flex items-center justify-center p-1.5 shadow-sm ring-1 ring-sky-200/70 transition duration-300 group-hover:scale-105 group-hover:shadow-sky-500/15 shrink-0">
+                <img src="images/iconfav.png"
+                     alt="Logo META Adhya Tirta Umbulan"
+                     class="w-full h-full object-contain rounded-xl">
+            </div>
+            <div class="flex flex-col">
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 font-heading leading-tight">
+                    META <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Adhya Tirta Umbulan</span>
+                </span>
+                <span class="text-[10px] font-bold text-slate-500 tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    KPBU SPAM Umbulan &bull; Penyaluran Air Bersih
+                </span>
+            </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7">
+            <nav class="flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#jalur-pipa" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1">
+                    <i class="fa-solid fa-route text-sky-500 text-xs"></i>
+                    <span>Jalur Pipa 97 KM</span>
+                </a>
+                <a href="#about-kami" class="hover:text-blue-600 transition py-1">Tentang Proyek</a>
+                <a href="#titik-distribusi" class="hover:text-blue-600 transition py-1">Wilayah Layanan</a>
+            </nav>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-blue-600 border border-slate-200/80 transition focus:outline-none" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+    </header>
+
+    
+    <div id="mobile-drawer" class="fixed inset-0 bg-slate-950/40 z-50 backdrop-blur-xs transition-opacity duration-300 hidden opacity-0">
+        <div class="fixed top-0 right-0 bottom-0 w-4/5 max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="mobile-drawer-content">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <img src="images/iconfav.png" alt="Logo META" class="w-8 h-8 rounded-lg object-contain">
+                        <span class="font-extrabold text-base text-slate-900 font-heading">Navigasi Layanan</span>
+                    </div>
+                    <button id="close-drawer-btn" class="p-2 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col space-y-2 mt-5">
+                    <a href="#jalur-pipa" class="mobile-link text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-sky-50/70 rounded-xl px-3.5 py-3 transition flex items-center gap-2.5">
+                        <i class="fa-solid fa-route text-blue-500 w-4 text-center"></i>
+                        <span>Jalur Pipa 97 KM (18 Rumah Meter)</span>
+                    </a>
+                    <a href="#about-kami" class="mobile-link text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-sky-50/70 rounded-xl px-3.5 py-3 transition flex items-center gap-2.5">
+                        <i class="fa-solid fa-building-shield text-sky-500 w-4 text-center"></i>
+                        <span>Tentang Proyek KPBU</span>
+                    </a>
+                    <a href="#titik-distribusi" class="mobile-link text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-sky-50/70 rounded-xl px-3.5 py-3 transition flex items-center gap-2.5">
+                        <i class="fa-solid fa-map-location-dot text-emerald-500 w-4 text-center"></i>
+                        <span>Wilayah Distribusi Jatim</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-slate-100">
+                <p class="text-[11px] text-slate-400 text-center">PT. Meta Adhya Tirta Umbulan</p>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    
+    <section class="relative bg-gradient-to-b from-sky-50/80 via-white to-white pt-10 pb-16 md:pt-16 md:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
+        <div class="absolute inset-0 water-pattern pointer-events-none"></div>
+        <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-sky-200/35 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-20 -right-40 w-[26rem] h-[26rem] bg-blue-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 relative z-10">
+
+            
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white text-blue-700 text-[11px] font-extrabold rounded-full border border-sky-200 shadow-xs">
+                    <span class="w-5 h-5 rounded-full bg-sky-100 text-blue-600 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-water"></i>
+                    </span>
+                    <span class="tracking-wide">PROYEK STRATEGIS NASIONAL &bull; KPBU SPAM UMBULAN</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl md:text-5xl xl:text-[3.4rem] font-extrabold font-heading text-slate-900 leading-[1.13] tracking-tight">
+                    Penyaluran Air Bersih
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 mt-1">
+                        Kapasitas 4.000 Liter/Detik
+                    </span>
+                </h1>
+
+                <p class="text-slate-600 text-sm sm:text-base md:text-[17px] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    PT. Meta Adhya Tirta Umbulan mengalirkan air minum curah berkualitas tinggi melalui pipa transmisi baja sepanjang 97 KM, melintasi 18 titik Rumah Meter dari mata air Umbulan (Pasuruan) hingga Kabupaten Gresik.
+                </p>
+
+                
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1">
+                    <div class="flex items-center gap-2 px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl shadow-2xs text-xs font-semibold text-slate-700">
+                        <i class="fa-solid fa-route text-blue-600"></i>
+                        <span>Pipa Transmisi ±97 KM</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl shadow-2xs text-xs font-semibold text-slate-700">
+                        <i class="fa-solid fa-gauge-high text-sky-600"></i>
+                        <span>18 Titik Rumah Meter</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3.5 py-2 bg-white/95 border border-slate-200/80 rounded-xl shadow-2xs text-xs font-semibold text-slate-700">
+                        <i class="fa-solid fa-users text-emerald-600"></i>
+                        <span>1,3 Juta Jiwa Penerima</span>
+                    </div>
+                </div>
+
+                
+                <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                    <a href="#jalur-pipa"
+                       class="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 active:scale-95 text-white font-bold rounded-2xl text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2.5">
+                        <span>Lihat Aliran Pipa 97 KM</span>
+                        <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="#titik-distribusi"
+                       class="w-full sm:w-auto px-7 py-3.5 bg-white hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 active:scale-95 text-slate-700 hover:text-blue-700 font-bold rounded-2xl text-sm shadow-2xs transition-all text-center">
+                        Cakupan 5 Wilayah
+                    </a>
+                </div>
+
+                
+                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-500">
+                    <span class="flex items-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i> Sumber Mata Air Alami Terlindungi
+                    </span>
+                    <span class="flex items-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-clock text-sky-500"></i> Kontinuitas 24 Jam Nonstop
+                    </span>
+                </div>
+            </div>
+
+            
+            <div class="lg:col-span-6 flex justify-center">
+                <div class="relative w-full max-w-xl">
+                    <div class="absolute -inset-3 bg-gradient-to-tr from-blue-400/20 via-sky-300/20 to-emerald-300/15 rounded-[2rem] blur-2xl pointer-events-none"></div>
+
+                    <div class="relative bg-white/95 backdrop-blur-xl border border-sky-100 rounded-3xl shadow-2xl shadow-blue-900/8 overflow-hidden">
+
+                        
+                        <div class="relative h-52 sm:h-60 overflow-hidden bg-slate-900">
+                            <img src="images/spam_umbulan_facility.jpg"
+                                 alt="Fasilitas Surge Tank & Pipa Transmisi Utama SPAM Umbulan"
+                                 class="w-full h-full object-cover object-center transition duration-700 hover:scale-105"
+                                 onerror="this.src='images/pdam.webp'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-slate-950/20"></div>
+
+                            
+                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                    </span>
+                                    Transmisi Air Aktif
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[11px] font-extrabold tracking-wider border border-sky-300/30 shadow-sm">
+                                    97 KM BEROPERASI
+                                </span>
+                            </div>
+
+                            
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300 block">Instalasi Utama KPBU SPAM Umbulan</span>
+                                    <h3 class="text-white font-heading font-extrabold text-sm sm:text-base leading-snug">
+                                        Surge Tank &amp; Pipa Transmisi Baja Tertutup
+                                    </h3>
+                                </div>
+                                <div class="hidden sm:flex flex-col items-end shrink-0 text-right">
+                                    <span class="text-[10px] text-slate-300 font-medium">Sistem Aliran</span>
+                                    <span class="text-xs font-bold text-white font-mono">Gravitasi &amp; Booster</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="p-5 sm:p-6 space-y-4">
+                            
+                            <div class="p-3.5 bg-gradient-to-br from-sky-50/80 to-blue-50/40 border border-sky-100 rounded-2xl">
+                                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-2">
+                                    <span class="flex items-center gap-1.5 text-blue-700 font-bold">
+                                        <i class="fa-solid fa-water text-[10px]"></i> Hulu: Umbulan
+                                    </span>
+                                    <span class="text-[10px] font-mono text-slate-500">Ø 1.000 &ndash; 1.800 mm</span>
+                                    <span class="flex items-center gap-1.5 text-blue-700 font-bold">
+                                        Hilir: Giri <i class="fa-solid fa-flag-checkered text-[10px]"></i>
+                                    </span>
+                                </div>
+
+                                <div class="relative h-9 bg-white rounded-xl border border-sky-200/80 overflow-hidden shadow-inner flex items-center p-1">
+                                    <div class="h-full w-full rounded-lg bg-gradient-to-r from-blue-700 via-sky-500 to-blue-600 relative overflow-hidden flex items-center justify-between px-3">
+                                        <div class="absolute inset-0 opacity-45 water-stream-horizontal"></div>
+                                        <span class="text-[10px] font-bold text-white z-10 flex items-center gap-1 font-mono">
+                                            <i class="fa-solid fa-arrow-right text-[8px] animate-pulse"></i> 0 KM
+                                        </span>
+                                        <span class="text-[10px] font-extrabold text-white tracking-widest z-10 bg-white/20 backdrop-blur-xs px-2.5 py-0.5 rounded-md font-mono">
+                                            18 RUMAH METER
+                                        </span>
+                                        <span class="text-[10px] font-bold text-white z-10 font-mono">97 KM</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+                                    <span class="flex items-center gap-1.5 text-emerald-600 font-semibold">
+                                        <i class="fa-solid fa-circle-check text-[10px]"></i> Aliran Terdistribusi Lancar
+                                    </span>
+                                    <span class="font-bold text-blue-700 font-mono text-[10px]">5 Kab / Kota Jawa Timur</span>
+                                </div>
+                            </div>
+
+                            
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 bg-slate-50/70 border border-slate-200/70 rounded-2xl">
+                                    <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider block">Kapasitas Desain</span>
+                                    <div class="text-xl font-black text-slate-900 font-heading mt-0.5">
+                                        4.000 <span class="text-xs font-semibold text-slate-400">lps</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 block">Debit Penuh Air Curah</span>
+                                </div>
+                                <div class="p-3.5 bg-slate-50/70 border border-slate-200/70 rounded-2xl">
+                                    <span class="text-[10px] font-bold text-sky-600 uppercase tracking-wider block">Target Sambungan</span>
+                                    <div class="text-xl font-black text-slate-900 font-heading mt-0.5">
+                                        310.000 <span class="text-xs font-semibold text-slate-400">SR</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 block">Pelanggan Rumah Tangga</span>
+                                </div>
+                            </div>
+
+                            <a href="#jalur-pipa" class="w-full py-3 bg-gradient-to-r from-sky-50 to-blue-50 hover:from-blue-600 hover:to-sky-600 text-blue-700 hover:text-white border border-sky-200 hover:border-transparent font-bold rounded-xl flex items-center justify-center gap-2 text-xs transition-all duration-200 group">
+                                <span>Telusuri Aliran 97 KM &amp; 18 Titik Rumah Meter</span>
+                                <i class="fa-solid fa-arrow-down group-hover:translate-y-0.5 transition-transform text-[11px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    <section class="py-12 bg-gradient-to-b from-white via-sky-50/40 to-white px-5 sm:px-8 lg:px-12 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Liter / Detik</span>
+                </div>
+                <span class="text-3xl md:text-4xl font-black font-heading text-slate-900 group-hover:text-blue-600 transition-colors block">4.000</span>
+                <p class="text-xs font-semibold text-slate-600 mt-1.5">Kapasitas Desain Transmisi</p>
+            </div>
+
+            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-route"></i>
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pipa Baja Terpasang</span>
+                </div>
+                <span class="text-3xl md:text-4xl font-black font-heading text-slate-900 group-hover:text-blue-600 transition-colors block">±97 KM</span>
+                <p class="text-xs font-semibold text-slate-600 mt-1.5">Jalur Transmisi Hulu ke Hilir</p>
+            </div>
+
+            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Stasiun Rumah Meter</span>
+                </div>
+                <span class="text-3xl md:text-4xl font-black font-heading text-slate-900 group-hover:text-blue-600 transition-colors block">18 Titik</span>
+                <p class="text-xs font-semibold text-slate-600 mt-1.5">Checkpoint Offtake Distribusi</p>
+            </div>
+
+            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-people-group"></i>
+                    </span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jiwa Penerima Manfaat</span>
+                </div>
+                <span class="text-3xl md:text-4xl font-black font-heading text-slate-900 group-hover:text-blue-600 transition-colors block">1,3 Juta</span>
+                <p class="text-xs font-semibold text-slate-600 mt-1.5">5 Kab/Kota di Jawa Timur</p>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    <section id="jalur-pipa" class="py-20 md:py-24 px-4 sm:px-8 lg:px-12 bg-white relative scroll-mt-16">
+        <div class="max-w-7xl mx-auto space-y-10">
+
+            
+            <div class="text-center max-w-3xl mx-auto space-y-3.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-route text-sky-500"></i>
+                    <span>Simulasi Interaktif Aliran Air Bersih</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-slate-900 leading-tight">
+                    Jalur Pipa Transmisi 97 KM <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">
+                        18 Titik Rumah Meter (Hulu ke Hilir)
+                    </span>
+                </h2>
+
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Air bersih mengalir dari mata air Umbulan (Pasuruan) menuju titik hilir terjauh di Giri (Gresik). Gulir layar (scroll) atau klik tombol <strong>Alirkan Otomatis</strong> untuk menelusuri aliran air sepanjang 97 kilometer.
+                </p>
+            </div>
+
+            
+            <div class="sticky top-20 z-40 bg-white/95 backdrop-blur-xl border border-sky-200/80 rounded-2xl p-4 sm:p-5 shadow-xl shadow-blue-900/5 transition-all">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-blue-600/20 shrink-0">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Posisi Aliran:</span>
+                                <span id="hud-km" class="text-base sm:text-lg font-black text-blue-600 font-mono">0.0 KM</span>
+                                <span class="text-xs text-slate-400 font-semibold">/ 97.0 KM</span>
+                                <span id="hud-diameter" class="hidden sm:inline-flex text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200">
+                                    Ø 1.800 mm
+                                </span>
+                            </div>
+                            <p id="hud-station" class="text-xs font-bold text-slate-700 truncate">Mata Air Umbulan (Hulu Transmisi)</p>
+                        </div>
+                    </div>
+
+                    
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+                        <button id="btn-auto-scroll" onclick="toggleAutoScroll()" class="flex-1 sm:flex-none px-4 py-2.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i id="btn-auto-icon" class="fa-solid fa-play text-[10px]"></i>
+                            <span id="btn-auto-text">Alirkan Otomatis</span>
+                        </button>
+                        <button onclick="resetToHulu()" class="px-3.5 py-2.5 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-blue-700 text-xs font-bold rounded-xl transition cursor-pointer" title="Kembali ke Titik Hulu">
+                            <i class="fa-solid fa-arrow-up mr-1"></i> Hulu
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="mt-3.5">
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden p-0.5 border border-slate-200/80">
+                        <div id="mini-progress-fill" class="h-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-400 rounded-full will-change-[width]" style="width: 2%;"></div>
+                    </div>
+                    <div class="hidden sm:flex justify-between text-[10px] font-semibold text-slate-400 mt-1.5 font-mono">
+                        <span>0 KM &bull; Umbulan</span>
+                        <span>32 KM &bull; Kab. Pasuruan</span>
+                        <span>71 KM &bull; Kab. Sidoarjo</span>
+                        <span>87 KM &bull; Kota Surabaya</span>
+                        <span>97 KM &bull; Giri Gresik</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="filterRegion('all')" class="region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-xs cursor-pointer" data-region="all">
+                    Semua (18 Titik)
+                </button>
+                <button onclick="filterRegion('pasuruan')" class="region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer" data-region="pasuruan">
+                    Kab. Pasuruan (RM 01 - 06)
+                </button>
+                <button onclick="filterRegion('sidoarjo')" class="region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer" data-region="sidoarjo">
+                    Kab. Sidoarjo (RM 07 - 14)
+                </button>
+                <button onclick="filterRegion('surabaya')" class="region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer" data-region="surabaya">
+                    Kota Surabaya (RM 15 - 17)
+                </button>
+                <button onclick="filterRegion('gresik')" class="region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer" data-region="gresik">
+                    Kab. Gresik (RM 18)
+                </button>
+            </div>
+
+            
+            <div class="relative py-6 max-w-4xl mx-auto" id="pipeline-container">
+
+                
+                <div class="absolute left-6 md:left-1/2 top-12 bottom-12 -translate-x-1/2 w-6 sm:w-8 bg-slate-100 rounded-full border-2 border-sky-200 shadow-inner overflow-hidden z-10">
+                    <div id="pipe-water-fill" class="w-full bg-gradient-to-b from-blue-600 via-sky-400 to-blue-500 rounded-full will-change-[height] relative overflow-hidden" style="height: 0%;">
+                        <div class="absolute inset-0 water-stream-anim opacity-50"></div>
+                        <div class="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-white to-sky-300 rounded-full shadow-[0_0_14px_#38bdf8] opacity-95"></div>
+                    </div>
+                </div>
+
+                
+                <div class="relative z-20 flex items-center justify-start md:justify-center mb-14 pl-14 md:pl-0">
+                    <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 text-white px-6 py-4 rounded-2xl shadow-xl shadow-blue-600/20 border border-sky-300/40 flex items-center gap-4 max-w-md w-full md:w-auto">
+                        <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-100 bg-white/15 px-2 py-0.5 rounded">HULU TRANSMISI</span>
+                                <span class="text-xs font-mono font-bold text-sky-200">0.0 KM</span>
+                            </div>
+                            <h3 class="text-lg font-black font-heading text-white mt-0.5">Mata Air Umbulan</h3>
+                            <p class="text-xs text-blue-100">Kapasitas Sumber Alami &bull; Kab. Pasuruan (Elevasi 33 mdpl)</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+                <div class="space-y-9 sm:space-y-11">
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="2.5"
+                             data-diam="Ø 1.800 mm"
+                             data-name="RM 01 - Winongan"
+                             data-region="pasuruan"
+                             id="station-node-1">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>1</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(1)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_01
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 2.5
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Winongan
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Titik offtake pertama pasca intake sumber Umbulan untuk PDAM Pasuruan.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.800 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="7.8"
+                             data-diam="Ø 1.800 mm"
+                             data-name="RM 02 - Pohjentrek"
+                             data-region="pasuruan"
+                             id="station-node-2">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>2</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(2)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_02
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 7.8
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Pohjentrek
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Penyaluran air curah untuk wilayah Pasuruan barat dan pemukiman sekitar.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.800 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="12.3"
+                             data-diam="Ø 1.800 mm"
+                             data-name="RM 03 - Pleret"
+                             data-region="pasuruan"
+                             id="station-node-3">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>3</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(3)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_03
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kota/Kab. Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 12.3
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Pleret
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Stasiun meter perkotaan untuk jaringan pipa distribusi air minum lokal.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.800 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="17.5"
+                             data-diam="Ø 1.800 mm"
+                             data-name="RM 04 - PIER"
+                             data-region="pasuruan"
+                             id="station-node-4">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>4</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(4)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_04
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kawasan Industri Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 17.5
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter PIER
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Pasokan air minum terpadu untuk kawasan industri strategis PIER Pasuruan.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.800 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="23.2"
+                             data-diam="Ø 1.600 mm"
+                             data-name="RM 05 - Bangil"
+                             data-region="pasuruan"
+                             id="station-node-5">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>5</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(5)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_05
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 23.2
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Bangil
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Titik transmisi utama ibukota kabupaten menuju koridor barat Pasuruan.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.600 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="31.9"
+                             data-diam="Ø 1.600 mm"
+                             data-name="RM 06 - Gempol"
+                             data-region="pasuruan"
+                             id="station-node-6">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>6</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(6)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_06
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Pasuruan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 31.9
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Gempol
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Titik perbatasan akhir Pasuruan sebelum pipa memasuki wilayah Sidoarjo.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.600 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="38.4"
+                             data-diam="Ø 1.600 mm"
+                             data-name="RM 07 - Porong PDAB"
+                             data-region="sidoarjo"
+                             id="station-node-7">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>7</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(7)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_07
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 38.4
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Porong PDAB
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Gerbang transmisi masuk Sidoarjo untuk koordinasi PDAB Jawa Timur.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.600 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="40.1"
+                             data-diam="Ø 1.600 mm"
+                             data-name="RM 08 - Porong PDAM"
+                             data-region="sidoarjo"
+                             id="station-node-8">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>8</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(8)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_08
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 40.1
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Porong PDAM
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Distribusi air curah skala besar ke instalasi pengolahan PDAM Delta Tirta.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.600 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="46.5"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 09 - Tanggulangin"
+                             data-region="sidoarjo"
+                             id="station-node-9">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>9</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(9)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_09
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 46.5
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Tanggulangin
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Penyaluran air bersih untuk kawasan pemukiman &amp; sentra UKM Tanggulangin.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="52"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 10 - Candi"
+                             data-region="sidoarjo"
+                             id="station-node-10">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>10</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(10)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_10
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 52.0
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Candi
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Stasiun pemantauan debit aliran untuk jaringan distribusi Sidoarjo selatan.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="56.8"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 11 - Sidoarjo"
+                             data-region="sidoarjo"
+                             id="station-node-11">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>11</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(11)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_11
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Pusat Kota Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 56.8
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Sidoarjo
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Titik offtake utama melayani pusat perkotaan dan fasilitas umum Sidoarjo.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="61.4"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 12 - Buduran"
+                             data-region="sidoarjo"
+                             id="station-node-12">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>12</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(12)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_12
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 61.4
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Buduran
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Suplai air minum untuk kawasan industri dan perumahan Buduran.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="66"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 13 - Gedangan"
+                             data-region="sidoarjo"
+                             id="station-node-13">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>13</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(13)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_13
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kab. Sidoarjo</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 66.0
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Gedangan
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Zona kepadatan penduduk tinggi penyangga mobilitas Sidoarjo - Surabaya.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="71.5"
+                             data-diam="Ø 1.400 mm"
+                             data-name="RM 14 - Waru"
+                             data-region="sidoarjo"
+                             id="station-node-14">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>14</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(14)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_14
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Batas Sidoarjo-Surabaya</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 71.5
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Waru
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Checkpoint batas kabupaten sebelum pipa transmisi melintasi Kota Surabaya.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.400 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="77.2"
+                             data-diam="Ø 1.200 mm"
+                             data-name="RM 15 - Wonocolo"
+                             data-region="surabaya"
+                             id="station-node-15">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>15</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(15)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_15
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kota Surabaya Selatan</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 77.2
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Wonocolo
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Pintu masuk suplai air curah Umbulan untuk PDAM Surya Sembada Surabaya.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.200 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="82.6"
+                             data-diam="Ø 1.200 mm"
+                             data-name="RM 16 - Putat Gedhe"
+                             data-region="surabaya"
+                             id="station-node-16">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>16</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(16)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_16
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kota Surabaya Barat</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 82.6
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Putat Gedhe
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Distribusi air minum untuk pengembangan wilayah perumahan Surabaya barat.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.200 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row pl-14 md:pl-0 transition-all duration-300"
+                             data-km="87.3"
+                             data-diam="Ø 1.200 mm"
+                             data-name="RM 17 - Alas Malang"
+                             data-region="surabaya"
+                             id="station-node-17">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>17</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 left-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(17)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_17
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kota Surabaya Barat</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 87.3
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Alas Malang
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Koridor transmisi akhir Surabaya sebelum menyeberang ke perbatasan Gresik.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.200 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="rm-node relative flex items-center md:flex-row-reverse pl-14 md:pl-0 transition-all duration-300"
+                             data-km="97"
+                             data-diam="Ø 1.100 mm"
+                             data-name="RM 18 - Giri"
+                             data-region="gresik"
+                             id="station-node-18">
+
+                            
+                            <div class="rm-indicator absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-sky-200 text-blue-600 font-bold text-xs flex items-center justify-center z-30 transition-all duration-300 shadow-xs">
+                                <span>18</span>
+                                <span class="rm-ping hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            </div>
+
+                            
+                            <div class="rm-connector hidden md:block absolute top-1/2 -translate-y-1/2 h-1 bg-slate-200 transition-all duration-300 z-20 right-1/2 w-8 sm:w-12"></div>
+
+                            
+                            <div class="w-full md:w-[calc(50%-3.5rem)]">
+                                <div onclick="focusStation(18)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
+                                                RM_18
+                                            </span>
+                                            <span class="text-xs font-semibold text-slate-500 truncate">Kabupaten Gresik</span>
+                                        </div>
+                                        <span class="text-xs font-black font-mono text-blue-600 bg-sky-50/70 px-2.5 py-0.5 rounded-md border border-sky-100 shrink-0">
+                                            KM 97.0
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 font-heading">
+                                            Rumah Meter Giri
+                                        </h4>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Titik hilir terjauh pipa transmisi 97 KM melayani kebutuhan PDAM Gresik.
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                                        <span class="flex items-center gap-1.5 font-mono text-slate-500 font-medium">
+                                            <i class="fa-solid fa-circle-nodes text-sky-500"></i> Pipa: 1.100 mm
+                                        </span>
+                                        <span class="rm-status-text text-emerald-600 font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Suplai Siap
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+
+                
+                <div class="relative z-20 flex items-center justify-start md:justify-center mt-14 pl-14 md:pl-0" id="hilir-reservoir">
+                    <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-sky-600 text-white px-6 py-4 rounded-2xl shadow-xl shadow-blue-700/20 border border-sky-300/40 flex items-center gap-4 max-w-md w-full md:w-auto">
+                        <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-100 bg-white/15 px-2 py-0.5 rounded">HILIR TRANSMISI</span>
+                                <span class="text-xs font-mono font-bold text-sky-200">97.0 KM</span>
+                            </div>
+                            <h3 class="text-lg font-black font-heading text-white mt-0.5">Reservoir Giri Gresik</h3>
+                            <p class="text-xs text-blue-100">Titik Akhir Penyaluran Air Bersih &bull; Kabupaten Gresik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    <section id="about-kami" class="py-20 md:py-24 px-5 sm:px-8 lg:px-12 bg-gradient-to-b from-sky-50/50 via-blue-50/30 to-white border-t border-slate-200/70 scroll-mt-20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+
+            
+            <div class="lg:col-span-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="col-span-2 relative h-56 sm:h-64 rounded-3xl overflow-hidden shadow-lg border border-sky-100 group">
+                        <img src="images/spam_umbulan_facility.jpg"
+                             alt="Instalasi Utama Pipa Transmisi & Surge Tank SPAM Umbulan"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='images/pdam.webp'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300 block">Proyek Strategis Nasional</span>
+                                <span class="text-sm font-extrabold font-heading">Diresmikan Presiden RI &bull; 22 Maret 2021</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-xs text-[10px] font-bold border border-white/20">
+                                PSN KPBU
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
+                        <img src="images/uji.jpeg"
+                             alt="Pengujian Kualitas Air SPAM Umbulan"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/400x192/0284c7/ffffff?text=Pengujian+SPAM+Umbulan'">
+                        <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-slate-950/80 to-transparent text-white">
+                            <span class="text-[11px] font-bold block">Uji Laboratorium Kualitas Air</span>
+                        </div>
+                    </div>
+
+                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
+                        <img src="images/tbm.jpeg"
+                             alt="Koordinasi Operasional SPAM Umbulan"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/400x192/0369a1/ffffff?text=Infrastruktur+Pipa+Transmisi'">
+                        <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-slate-950/80 to-transparent text-white">
+                            <span class="text-[11px] font-bold block">Koordinasi Tim Operasional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider">
+                    <span class="w-8 h-0.5 bg-blue-600 rounded-full"></span>
+                    <span>Proyek Kerjasama KPBU</span>
+                </div>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-slate-900 leading-tight">
+                    Infrastruktur Strategis Penyedia Air Minum Massal Jawa Timur
+                </h2>
+
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    SPAM Umbulan diresmikan pada 22 Maret 2021 sebagai Proyek Strategis Nasional berbasis Kerjasama Pemerintah dengan Badan Usaha (KPBU). Dengan skema Build-Operate-Transfer (BOT) masa konsesi 25 tahun 9 bulan, proyek ini menyalurkan air minum curah dari sumber air Umbulan hingga 310.000 sambungan rumah.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-handshake text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Skema BOT Konsesi</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Dikelola selama 25 tahun 9 bulan sebelum diserahterimakan kembali ke pemerintah.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-house-chimney-window text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">310.000 Sambungan Rumah</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Memenuhi pasokan air bersih bagi masyarakat di 5 Kabupaten/Kota Jatim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    <section id="titik-distribusi" class="py-20 md:py-24 px-5 sm:px-8 lg:px-12 bg-white border-t border-slate-200/70 scroll-mt-20">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Cakupan Distribusi SPAM</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold font-heading text-slate-900 mt-2">Wilayah Layanan SPAM Umbulan</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">Air minum disalurkan melalui jalur transmisi sepanjang 97 km ke PDAM di 5 wilayah Jawa Timur.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                    <div class="h-52 overflow-hidden relative bg-slate-100">
+                        <img src="images/spam_umbulan_facility.jpg"
+                             alt="Layanan Pasuruan & Intake Umbulan"
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                             onerror="this.src='images/umbulan.jpg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-blue-700 text-[10px] font-extrabold tracking-wider shadow-xs">
+                            RM 01 &ndash; RM 06 (0 &ndash; 31,9 KM)
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-lg font-heading">Kota &amp; Kab. Pasuruan</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Penyaluran air minum tahap awal langsung dari titik intake sumber Umbulan untuk kebutuhan PDAM lokal dan kawasan PIER.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+                            <span>Status: Distribusi Berjalan</span>
+                            <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Suplai Aktif</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                    <div class="h-52 overflow-hidden relative bg-slate-100">
+                        <img src="images/pdam.webp"
+                             alt="Layanan Surabaya & Sidoarjo"
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                             onerror="this.src='https://placehold.co/600x192/0284c7/ffffff?text=Surabaya+%26+Sidoarjo'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-blue-700 text-[10px] font-extrabold tracking-wider shadow-xs">
+                            RM 07 &ndash; RM 17 (38,4 &ndash; 87,3 KM)
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-lg font-heading">Kota Surabaya &amp; Sidoarjo</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Suplai air curah kapasitas besar melalui 11 titik offtake guna mendukung pemukiman perkotaan dan kawasan industri.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+                            <span>Status: Distribusi Berjalan</span>
+                            <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Suplai Aktif</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                    <div class="h-52 overflow-hidden relative bg-slate-100">
+                        <img src="images/booster.jpeg"
+                             alt="Stasiun Booster & Layanan Kabupaten Gresik"
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                             onerror="this.src='https://placehold.co/600x192/0284c7/ffffff?text=Kabupaten+Gresik'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-blue-700 text-[10px] font-extrabold tracking-wider shadow-xs">
+                            RM 18 &bull; Reservoir Giri (97,0 KM)
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-lg font-heading">Kabupaten Gresik</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Titik distribusi hilir terjauh yang didorong via stasiun pompa booster menuju Reservoir Giri untuk pemenuhan air bersih pesisir.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+                            <span>Status: Distribusi Berjalan</span>
+                            <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Suplai Aktif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    
+    <div class="bg-white overflow-hidden leading-none">
+        <svg class="w-full h-10 sm:h-14 text-slate-950" viewBox="0 0 1440 74" fill="none" preserveAspectRatio="none">
+            <path d="M0 32L60 37.3C120 42.7 240 53.3 360 53.3C480 53.3 600 42.7 720 32C840 21.3 960 10.7 1080 16C1200 21.3 1320 42.7 1380 53.3L1440 64V74H1380C1320 74 1200 74 1080 74C960 74 840 74 720 74C600 74 480 74 360 74C240 74 120 74 60 74H0V32Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 pt-10 pb-8 px-5 sm:px-8 lg:px-12 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1 shadow-md shrink-0">
+                        <img src="images/iconfav.png"
+                             alt="Logo META"
+                             class="w-full h-full object-contain rounded-lg">
+                    </div>
+                    <span class="text-base font-extrabold text-white font-heading leading-tight">Meta Adhya Tirta Umbulan</span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-400">
+                    Badan Usaha Pelaksana Proyek Strategis Nasional KPBU SPAM Umbulan penyedia air minum curah berkapasitas 4.000 liter/detik untuk wilayah Jawa Timur.
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white text-xs font-bold uppercase tracking-wider">Wilayah Layanan</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#titik-distribusi" class="hover:text-sky-400 transition">Kab. &amp; Kota Pasuruan</a></li>
+                    <li><a href="#titik-distribusi" class="hover:text-sky-400 transition">Kab. Sidoarjo</a></li>
+                    <li><a href="#titik-distribusi" class="hover:text-sky-400 transition">Kota Surabaya</a></li>
+                    <li><a href="#titik-distribusi" class="hover:text-sky-400 transition">Kabupaten Gresik</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white text-xs font-bold uppercase tracking-wider">Informasi Proyek</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#about-kami" class="hover:text-sky-400 transition">Skema KPBU BOT 25 Tahun 9 Bulan</a></li>
+                    <li><a href="#jalur-pipa" class="hover:text-sky-400 transition">Jalur Pipa Transmisi ±97 KM</a></li>
+                    <li><a href="https://kpbu.pu.go.id" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">SIMPUL KPBU Kementerian PUPR</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white text-xs font-bold uppercase tracking-wider">Kapasitas &amp; Operasi</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li class="flex justify-between"><span>Operasional:</span> <span class="text-sky-400 font-bold">24 Jam Nonstop</span></li>
+                    <li class="flex justify-between"><span>Monitoring Pipa:</span> <span class="text-sky-400 font-bold">18 Stasiun Online</span></li>
+                    <li class="flex justify-between"><span>Kapasitas Desain:</span> <span class="text-sky-400 font-bold">4.000 L/Detik</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+            <p>&copy; <span id="copyright-year">2026</span> <span class="font-bold text-slate-300">PT. Meta Adhya Tirta Umbulan</span>. Seluruh hak cipta dilindungi undang-undang.</p>
+            <div class="flex items-center gap-3 mt-3 sm:mt-0">
+                <a href="#" class="hover:text-sky-400 transition">Ketentuan Kerja Sama</a>
+                <span>&middot;</span>
+                <a href="#" class="hover:text-sky-400 transition">Kebijakan Privasi Kemitraan</a>
+            </div>
+        </div>
+    </footer>
+
+    
+    
+    
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+        // Bayangan navbar saat halaman digulir
+        const mainNavbar = document.getElementById('main-navbar');
+        window.addEventListener('scroll', () => {
+            if (!mainNavbar) return;
+            if (window.scrollY > 12) {
+                mainNavbar.classList.add('shadow-md', 'shadow-slate-900/5');
+            } else {
+                mainNavbar.classList.remove('shadow-md', 'shadow-slate-900/5');
+            }
+        }, { passive: true });
+
+        // Mobile Drawer Navigation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileDrawerContent = document.getElementById('mobile-drawer-content');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileDrawer.classList.remove('hidden');
+            setTimeout(() => {
+                mobileDrawer.classList.add('opacity-100');
+                mobileDrawerContent.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeMenu() {
+            mobileDrawerContent.classList.add('translate-x-full');
+            mobileDrawer.classList.remove('opacity-100');
+            setTimeout(() => {
+                mobileDrawer.classList.add('hidden');
+            }, 300);
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+        if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeMenu);
+        if (mobileDrawer) mobileDrawer.addEventListener('click', (e) => {
+            if (e.target === mobileDrawer) closeMenu();
+        });
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // Logika Animasi Scroll Pipa 97 KM & 18 Rumah Meter
+        const pipelineContainer = document.getElementById('pipeline-container');
+        const pipeWaterFill = document.getElementById('pipe-water-fill');
+        const miniProgressFill = document.getElementById('mini-progress-fill');
+        const hudKm = document.getElementById('hud-km');
+        const hudStation = document.getElementById('hud-station');
+        const hudDiameter = document.getElementById('hud-diameter');
+        const rmNodes = document.querySelectorAll('.rm-node');
+        const rmIndicators = document.querySelectorAll('.rm-node .rm-indicator');
+
+        let currentPipelineProgress = 0;
+
+        function updatePipelineOnScroll() {
+            if (!pipelineContainer) return;
+
+            const rect = pipelineContainer.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            const startTrigger = windowHeight * 0.72;
+            const totalDistance = rect.height;
+            const distanceCovered = startTrigger - rect.top;
+
+            let progress = distanceCovered / totalDistance;
+            progress = Math.max(0, Math.min(1, progress));
+            currentPipelineProgress = progress;
+
+            const percentHeight = (progress * 100).toFixed(1);
+            const currentKm = (progress * 97.0).toFixed(1);
+
+            if (pipeWaterFill) pipeWaterFill.style.height = `${percentHeight}%`;
+            if (miniProgressFill) miniProgressFill.style.width = `${Math.max(2, percentHeight)}%`;
+            if (hudKm) hudKm.textContent = `${currentKm} KM`;
+
+            const waterHeadY = pipeWaterFill ? pipeWaterFill.getBoundingClientRect().bottom : 0;
+
+            let lastActiveStation = 'Mata Air Umbulan (Hulu Transmisi)';
+            let lastActiveDiam = 'Ø 1.800 mm';
+            let leadingNode = null;
+
+            rmNodes.forEach((node, index) => {
+                const indicator = rmIndicators[index];
+                if (!indicator || node.offsetParent === null) return;
+
+                const indRect = indicator.getBoundingClientRect();
+                const indicatorCenterY = indRect.top + (indRect.height / 2);
+
+                if (waterHeadY >= indicatorCenterY) {
+                    node.classList.add('active-flow');
+                    lastActiveStation = node.getAttribute('data-name');
+                    lastActiveDiam = node.getAttribute('data-diam') || lastActiveDiam;
+                    leadingNode = node;
+                } else {
+                    node.classList.remove('active-flow', 'current-flow');
+                }
+            });
+
+            rmNodes.forEach(node => node.classList.remove('current-flow'));
+            if (leadingNode && progress < 0.98) {
+                leadingNode.classList.add('current-flow');
+            }
+
+            if (progress >= 0.98) {
+                lastActiveStation = 'Reservoir Giri Gresik (Hilir Transmisi 97 KM)';
+                lastActiveDiam = 'Ø 1.100 mm';
+            }
+
+            if (hudStation) hudStation.textContent = lastActiveStation;
+            if (hudDiameter) hudDiameter.textContent = lastActiveDiam;
+        }
+
+        window.addEventListener('scroll', updatePipelineOnScroll, { passive: true });
+        window.addEventListener('resize', updatePipelineOnScroll, { passive: true });
+        setTimeout(updatePipelineOnScroll, 100);
+
+        // Klik pada kartu Rumah Meter untuk men-scroll ke tengah layar
+        function focusStation(no) {
+            const target = document.getElementById(`station-node-${no}`);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Auto-Scroll Aliran Pipa Smooth (60/120 FPS)
+        const AUTO_SCROLL_SPEED = 400;
+        let autoScrollRaf = null;
+        let isAutoScrolling = false;
+        let lastAutoScrollTime = 0;
+        let autoScrollStartTime = 0;
+
+        function toggleAutoScroll() {
+            if (!isAutoScrolling) {
+                if (currentPipelineProgress >= 0.95) {
+                    const jalurSection = document.getElementById('jalur-pipa');
+                    if (jalurSection) {
+                        const targetY = jalurSection.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo({ top: targetY, behavior: 'instant' });
+                        updatePipelineOnScroll();
+                    }
+                }
+                startAutoScroll();
+            } else {
+                stopAutoScroll();
+            }
+        }
+
+        function startAutoScroll() {
+            if (isAutoScrolling) return;
+            isAutoScrolling = true;
+            autoScrollStartTime = performance.now();
+            document.documentElement.classList.remove('scroll-smooth');
+
+            const btnText = document.getElementById('btn-auto-text');
+            const btnIcon = document.getElementById('btn-auto-icon');
+            if (btnText) btnText.textContent = 'Jeda Aliran';
+            if (btnIcon) btnIcon.className = 'fa-solid fa-pause text-[10px]';
+
+            if (pipelineContainer) pipelineContainer.classList.add('pipeline-fast-flow');
+
+            if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+            lastAutoScrollTime = performance.now();
+
+            function autoScrollStep(currentTime) {
+                if (!isAutoScrolling) return;
+
+                const deltaTime = Math.min(currentTime - lastAutoScrollTime, 64);
+                lastAutoScrollTime = currentTime;
+
+                const scrollAmount = (AUTO_SCROLL_SPEED * deltaTime) / 1000;
+                window.scrollBy({ top: scrollAmount, behavior: 'instant' });
+
+                if (currentPipelineProgress >= 0.99 || (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 10)) {
+                    stopAutoScroll();
+                    return;
+                }
+
+                autoScrollRaf = requestAnimationFrame(autoScrollStep);
+            }
+
+            autoScrollRaf = requestAnimationFrame(autoScrollStep);
+        }
+
+        function stopAutoScroll() {
+            isAutoScrolling = false;
+            document.documentElement.classList.add('scroll-smooth');
+
+            if (pipelineContainer) pipelineContainer.classList.remove('pipeline-fast-flow');
+            if (autoScrollRaf) {
+                cancelAnimationFrame(autoScrollRaf);
+                autoScrollRaf = null;
+            }
+            const btnText = document.getElementById('btn-auto-text');
+            const btnIcon = document.getElementById('btn-auto-icon');
+            if (btnText) btnText.textContent = 'Alirkan Otomatis';
+            if (btnIcon) btnIcon.className = 'fa-solid fa-play text-[10px]';
+        }
+
+        function resetToHulu() {
+            stopAutoScroll();
+            const jalurSection = document.getElementById('jalur-pipa');
+            if (jalurSection) {
+                jalurSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        window.addEventListener('wheel', (e) => {
+            if (isAutoScrolling && (performance.now() - autoScrollStartTime > 300) && Math.abs(e.deltaY) > 10) {
+                stopAutoScroll();
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', () => {
+            if (isAutoScrolling && (performance.now() - autoScrollStartTime > 300)) {
+                stopAutoScroll();
+            }
+        }, { passive: true });
+
+        // Filter Wilayah Rumah Meter
+        function filterRegion(region) {
+            const buttons = document.querySelectorAll('.region-filter-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-region') === region) {
+                    btn.className = 'region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-xs cursor-pointer';
+                } else {
+                    btn.className = 'region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer';
+                }
+            });
+
+            rmNodes.forEach(node => {
+                const nodeRegion = node.getAttribute('data-region');
+                if (region === 'all' || nodeRegion === region) {
+                    node.style.display = 'flex';
+                } else {
+                    node.style.display = 'none';
+                }
+            });
+
+            if (region !== 'all') {
+                const firstNodeInRegion = document.querySelector(`.rm-node[data-region="${region}"]`);
+                if (firstNodeInRegion) {
+                    firstNodeInRegion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+            setTimeout(updatePipelineOnScroll, 150);
+        }
+    </script>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-auto"></div>
+</body>
+</html>
