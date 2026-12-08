@@ -11,12 +11,12 @@ import { initTiltCards } from './tilt3d';
  * automatic 2D/static fallback for low-spec or reduced-motion devices.
  */
 function bootstrap(): void {
-  initNavigation();
-  initPipeline();
-  initScadaDashboard();
-
   const capability = detectBrowserCapability();
   const isFallback = capability.mode === '2d-fallback';
+
+  initNavigation();
+  initPipeline();
+  initScadaDashboard(capability);
 
   initTiltCards(isFallback);
   initScrollDepth(isFallback);

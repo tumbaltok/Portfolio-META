@@ -34,6 +34,13 @@ describe('DOM integration across SCADA, 97 KM pipeline, 3D tilt, and depth scrol
     const umbulanBtn = document.getElementById('btn-station-umbulan');
     umbulanBtn?.click();
     expect(document.getElementById('scada-flow')?.textContent).toContain('4.000');
+
+    const surgeDemoBtn = document.querySelector<HTMLElement>('[data-demo-id="surge-hammer"]');
+    surgeDemoBtn?.click();
+    expect(document.getElementById('workcell-live-status')?.textContent).toMatch(/Valve|Surge/i);
+
+    const xrayBtn = document.getElementById('btn-xray-toggle');
+    expect(() => xrayBtn?.click()).not.toThrow();
   });
 
   it('exposes global window.filterRegion and filters Rumah Meter cards accurately', () => {

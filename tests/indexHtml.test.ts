@@ -57,4 +57,19 @@ describe('index.html structural integrity, preserved content, and 3D upgrades', 
     expect(tiltCards.length).toBeGreaterThanOrEqual(20);
     expect(depthLayers.length).toBeGreaterThanOrEqual(3);
   });
+
+  it('contains Kinematics-Lab-style Operational 3D Workcell UI controls and X-Ray mode', () => {
+    expect(doc.getElementById('workcell-3d-canvas')).not.toBeNull();
+    expect(doc.getElementById('workcell-2d-fallback')).not.toBeNull();
+    expect(doc.getElementById('workcell-hotspots')).not.toBeNull();
+    expect(doc.getElementById('btn-xray-toggle')).not.toBeNull();
+    expect(doc.getElementById('btn-workcell-reframe')).not.toBeNull();
+    expect(doc.getElementById('btn-demo-play')).not.toBeNull();
+    expect(doc.getElementById('demo-timeline')).not.toBeNull();
+    expect(doc.getElementById('demo-speed-select')).not.toBeNull();
+
+    for (const id of ['free', 'startup', 'surge-hammer', 'tour']) {
+      expect(doc.querySelector(`[data-demo-id="${id}"]`)).not.toBeNull();
+    }
+  });
 });
