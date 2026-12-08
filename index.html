@@ -140,6 +140,70 @@
         .rm-node.current-flow .rm-ping {
             display: inline-flex !important;
         }
+
+        /* Efek 3D Tilt & Specular Glare Dinamis untuk Kartu */
+        [data-tilt] {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+            will-change: transform;
+        }
+
+        [data-tilt]::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(
+                circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
+                rgba(255, 255, 255, 0.36),
+                rgba(56, 189, 248, 0.12) 45%,
+                transparent 75%
+            );
+            transition: opacity 0.28s ease;
+            z-index: 5;
+        }
+
+        [data-tilt].is-tilting {
+            transition: transform 0.08s linear, box-shadow 0.15s ease, border-color 0.2s ease;
+            box-shadow: var(--shadow-x, 0px) var(--shadow-y, 18px) 36px -12px rgba(2, 132, 199, 0.24),
+                        0 8px 18px -6px rgba(15, 23, 42, 0.1) !important;
+        }
+
+        [data-tilt].is-tilting::after {
+            opacity: 1;
+        }
+
+        /* Transisi Depth & Reveal saat Scroll */
+        [data-reveal] {
+            opacity: 0;
+            transform: perspective(900px) translate3d(0, 26px, -24px) rotateX(4deg);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-reveal].is-revealed {
+            opacity: 1;
+            transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+        }
+
+        [data-depth] {
+            will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-tilt],
+            [data-reveal],
+            [data-depth] {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            [data-tilt]::after {
+                display: none !important;
+            }
+        }
     </style>
 
     
@@ -185,6 +249,10 @@
                     <i class="fa-solid fa-route text-sky-500 text-xs"></i>
                     <span>Jalur Pipa 97 KM</span>
                 </a>
+                <a href="#sistem-scada" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1">
+                    <i class="fa-solid fa-microchip text-emerald-500 text-xs"></i>
+                    <span>Pompa 1000A &amp; SCADA</span>
+                </a>
                 <a href="#about-kami" class="hover:text-blue-600 transition py-1">Tentang Proyek</a>
                 <a href="#titik-distribusi" class="hover:text-blue-600 transition py-1">Wilayah Layanan</a>
             </nav>
@@ -213,6 +281,10 @@
                         <i class="fa-solid fa-route text-blue-500 w-4 text-center"></i>
                         <span>Jalur Pipa 97 KM (18 Rumah Meter)</span>
                     </a>
+                    <a href="#sistem-scada" class="mobile-link text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-sky-50/70 rounded-xl px-3.5 py-3 transition flex items-center gap-2.5">
+                        <i class="fa-solid fa-microchip text-emerald-500 w-4 text-center"></i>
+                        <span>Pompa 1000A, PLC &amp; SCADA</span>
+                    </a>
                     <a href="#about-kami" class="mobile-link text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-sky-50/70 rounded-xl px-3.5 py-3 transition flex items-center gap-2.5">
                         <i class="fa-solid fa-building-shield text-sky-500 w-4 text-center"></i>
                         <span>Tentang Proyek KPBU</span>
@@ -233,9 +305,9 @@
     
     
     <section class="relative bg-gradient-to-b from-sky-50/80 via-white to-white pt-10 pb-16 md:pt-16 md:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
-        <div class="absolute inset-0 water-pattern pointer-events-none"></div>
-        <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-sky-200/35 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-20 -right-40 w-[26rem] h-[26rem] bg-blue-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute inset-0 water-pattern pointer-events-none" data-depth="0.18"></div>
+        <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-sky-200/35 rounded-full blur-3xl pointer-events-none" data-depth="-0.35"></div>
+        <div class="absolute top-20 -right-40 w-[26rem] h-[26rem] bg-blue-200/30 rounded-full blur-3xl pointer-events-none" data-depth="0.35"></div>
 
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 relative z-10">
 
@@ -300,47 +372,90 @@
             </div>
 
             
-            <div class="lg:col-span-6 flex justify-center">
+            <div class="lg:col-span-6 flex justify-center" data-depth="-0.12">
                 <div class="relative w-full max-w-xl">
                     <div class="absolute -inset-3 bg-gradient-to-tr from-blue-400/20 via-sky-300/20 to-emerald-300/15 rounded-[2rem] blur-2xl pointer-events-none"></div>
 
                     <div class="relative bg-white/95 backdrop-blur-xl border border-sky-100 rounded-3xl shadow-2xl shadow-blue-900/8 overflow-hidden">
 
-                        
-                        <div class="relative h-52 sm:h-60 overflow-hidden bg-slate-900">
-                            <img src="images/spam_umbulan_facility.jpg"
-                                 alt="Fasilitas Surge Tank & Pipa Transmisi Utama SPAM Umbulan"
-                                 class="w-full h-full object-cover object-center transition duration-700 hover:scale-105"
-                                 onerror="this.src='images/pdam.webp'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-slate-950/20"></div>
+                        <!-- Wrapper Visual Hero (3D Lazy-Loaded + Fallback 2D Otomatis) -->
+                        <div id="hero-visual-wrapper" class="relative h-64 sm:h-72 bg-slate-900 overflow-hidden">
+                            <!-- Adegan 3D WebGL Interaktif (Lazy-Loaded) -->
+                            <div id="hero-3d-stage" class="relative w-full h-full bg-gradient-to-b from-sky-100/80 via-sky-50 to-white overflow-hidden">
+                                <canvas id="hero-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Simulasi 3D Stasiun Pompa 450kW, Pipa Transmisi Baja Karbon 97 KM, Surge Tank, dan SCADA Schneider Electric"></canvas>
 
-                            
-                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">
-                                    <span class="relative flex h-2 w-2">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[10px] font-bold border border-white/15">
+                                        <span class="relative flex h-2 w-2">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                        </span>
+                                        <span id="hero-mode-badge">3D WebGL Interaktif</span>
                                     </span>
-                                    Transmisi Air Aktif
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[11px] font-extrabold tracking-wider border border-sky-300/30 shadow-sm">
-                                    97 KM BEROPERASI
-                                </span>
+                                    <span id="hero-3d-flow-badge" class="px-2.5 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[10px] font-extrabold font-mono border border-sky-300/40 shadow-sm">
+                                        4.000 L/s • 12.4 bar
+                                    </span>
+                                </div>
+
+                                <div class="absolute bottom-2.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+                                    <div id="hero-3d-presets" class="flex flex-wrap items-center gap-1.5">
+                                        <button type="button" data-camera-preset="overview" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-600 text-white shadow-xs transition cursor-pointer">Overview</button>
+                                        <button type="button" data-camera-preset="pump" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/85 text-slate-600 hover:text-blue-700 border border-slate-200/80 transition cursor-pointer">Pompa 450kW</button>
+                                        <button type="button" data-camera-preset="surge" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/85 text-slate-600 hover:text-blue-700 border border-slate-200/80 transition cursor-pointer">Surge Tank</button>
+                                        <button type="button" data-camera-preset="scada" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white/85 text-slate-600 hover:text-blue-700 border border-slate-200/80 transition cursor-pointer">SCADA PLC</button>
+                                    </div>
+                                    <span class="text-[10px] font-semibold text-slate-600 bg-white/80 backdrop-blur-xs px-2 py-0.5 rounded-md border border-slate-200/70 pointer-events-none">
+                                        Geser kursor / drag 3D
+                                    </span>
+                                </div>
                             </div>
 
-                            
-                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                                <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300 block">Instalasi Utama KPBU SPAM Umbulan</span>
-                                    <h3 class="text-white font-heading font-extrabold text-sm sm:text-base leading-snug">
-                                        Surge Tank &amp; Pipa Transmisi Baja Tertutup
-                                    </h3>
+                            <!-- Fallback 2D / Statis untuk perangkat low-spec atau saat 3D belum aktif -->
+                            <div id="hero-2d-fallback" class="absolute inset-0 z-20 overflow-hidden bg-slate-900 transition-opacity duration-500">
+                                <img src="images/spam_umbulan_facility.jpg"
+                                     alt="Fasilitas Surge Tank & Pipa Transmisi Utama SPAM Umbulan"
+                                     class="w-full h-full object-cover object-center transition duration-700 hover:scale-105"
+                                     onerror="this.src='images/pdam.webp'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-slate-950/20"></div>
+
+                                
+                                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/65 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">
+                                        <span class="relative flex h-2 w-2">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                        </span>
+                                        Transmisi Air Aktif
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-[11px] font-extrabold tracking-wider border border-sky-300/30 shadow-sm">
+                                        97 KM BEROPERASI
+                                    </span>
                                 </div>
-                                <div class="hidden sm:flex flex-col items-end shrink-0 text-right">
-                                    <span class="text-[10px] text-slate-300 font-medium">Sistem Aliran</span>
-                                    <span class="text-xs font-bold text-white font-mono">Gravitasi &amp; Booster</span>
+
+                                
+                                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300 block">Instalasi Utama KPBU SPAM Umbulan</span>
+                                        <h3 class="text-white font-heading font-extrabold text-sm sm:text-base leading-snug">
+                                            Surge Tank &amp; Pipa Transmisi Baja Tertutup
+                                        </h3>
+                                    </div>
+                                    <div class="hidden sm:flex flex-col items-end shrink-0 text-right">
+                                        <span class="text-[10px] text-slate-300 font-medium">Sistem Aliran</span>
+                                        <span class="text-xs font-bold text-white font-mono">Gravitasi &amp; Booster</span>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="px-5 pt-3 flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5 bg-slate-50/50">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-cube text-blue-600"></i>
+                                Schneider PLC &bull; 450 kW &bull; Panel 1.000 A
+                            </span>
+                            <button type="button" id="btn-toggle-hero-mode" class="text-[11px] font-bold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer">
+                                Foto Fasilitas (2D)
+                            </button>
                         </div>
 
                         
@@ -412,7 +527,7 @@
     
     <section class="py-12 bg-gradient-to-b from-white via-sky-50/40 to-white px-5 sm:px-8 lg:px-12 border-y border-slate-200/70">
         <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+            <div data-tilt data-tilt-max="7" data-tilt-z="12" data-reveal class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
                 <div class="flex items-center justify-between mb-3">
                     <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-faucet-drip"></i>
@@ -423,7 +538,7 @@
                 <p class="text-xs font-semibold text-slate-600 mt-1.5">Kapasitas Desain Transmisi</p>
             </div>
 
-            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+            <div data-tilt data-tilt-max="7" data-tilt-z="12" data-reveal class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
                 <div class="flex items-center justify-between mb-3">
                     <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-base group-hover:bg-sky-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-route"></i>
@@ -434,7 +549,7 @@
                 <p class="text-xs font-semibold text-slate-600 mt-1.5">Jalur Transmisi Hulu ke Hilir</p>
             </div>
 
-            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+            <div data-tilt data-tilt-max="7" data-tilt-z="12" data-reveal class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
                 <div class="flex items-center justify-between mb-3">
                     <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-gauge-high"></i>
@@ -445,7 +560,7 @@
                 <p class="text-xs font-semibold text-slate-600 mt-1.5">Checkpoint Offtake Distribusi</p>
             </div>
 
-            <div class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
+            <div data-tilt data-tilt-max="7" data-tilt-z="12" data-reveal class="group p-6 bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/8 transition-all">
                 <div class="flex items-center justify-between mb-3">
                     <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-people-group"></i>
@@ -465,7 +580,7 @@
         <div class="max-w-7xl mx-auto space-y-10">
 
             
-            <div class="text-center max-w-3xl mx-auto space-y-3.5">
+            <div class="text-center max-w-3xl mx-auto space-y-3.5" data-reveal>
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
                     <i class="fa-solid fa-route text-sky-500"></i>
                     <span>Simulasi Interaktif Aliran Air Bersih</span>
@@ -598,7 +713,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(1)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(1)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -649,7 +764,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(2)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(2)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -700,7 +815,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(3)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(3)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -751,7 +866,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(4)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(4)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -802,7 +917,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(5)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(5)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -853,7 +968,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(6)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(6)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -904,7 +1019,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(7)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(7)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -955,7 +1070,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(8)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(8)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1006,7 +1121,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(9)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(9)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1057,7 +1172,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(10)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(10)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1108,7 +1223,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(11)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(11)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1159,7 +1274,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(12)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(12)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1210,7 +1325,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(13)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(13)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1261,7 +1376,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(14)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(14)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1312,7 +1427,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(15)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(15)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1363,7 +1478,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(16)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(16)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1414,7 +1529,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(17)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(17)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1465,7 +1580,7 @@
 
                             
                             <div class="w-full md:w-[calc(50%-3.5rem)]">
-                                <div onclick="focusStation(18)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer">
+                                <div onclick="focusStation(18)" class="rm-card bg-white border border-slate-200/90 p-5 rounded-2xl shadow-2xs hover:border-sky-300 hover:shadow-md transition-all duration-300 cursor-pointer" data-tilt data-tilt-max="5.5" data-tilt-z="8">
                                     <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="rm-badge text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-blue-700 px-2.5 py-0.5 rounded-lg border border-sky-200/70 transition-colors">
@@ -1523,13 +1638,189 @@
     
     
     
+    <!-- SECTION: ARSITEKTUR POMPA 1000A, PLC & SCADA SCHNEIDER ELECTRIC, PIPA BAJA KARBON & SURGE TANK -->
+    <section id="sistem-scada" class="py-20 md:py-24 px-5 sm:px-8 lg:px-12 bg-slate-950 text-slate-100 relative overflow-hidden border-t border-slate-800 scroll-mt-20">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.14),transparent_55%)] pointer-events-none" data-depth="0.22"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" data-depth="-0.2"></div>
+
+        <div class="max-w-7xl mx-auto space-y-10 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6" data-reveal>
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Otomasi Industri &bull; Schneider Electric PLC &amp; SCADA</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black font-heading text-white leading-tight">
+                        Sistem Pemompaan 1.000 A, PLC &amp; SCADA Real-Time
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Operasional pompa industri <strong class="text-slate-200">380 V &bull; 450 kW</strong> dengan kapasitas panel <strong class="text-slate-200">1.000 A per unit pompa</strong> pada Stasiun Utama Umbulan (9 Unit &times; 500 L/s) dan Stasiun Booster (5 Unit &times; 250 L/s), terhubung penuh ke ruang kendali <strong class="text-emerald-300">Schneider Electric SCADA</strong>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" id="btn-station-umbulan" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-md shadow-sky-500/25 border border-sky-400 transition cursor-pointer">
+                        Pompa Utama Umbulan (9 &times; 500 L/s)
+                    </button>
+                    <button type="button" id="btn-station-booster" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer">
+                        Stasiun Booster (5 &times; 250 L/s)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive SCADA Control + Telemetry Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive PLC / VFD Controls -->
+                <div data-tilt data-tilt-max="4.5" data-tilt-z="8" class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 block">Panel Kontrol PLC Schneider Electric</span>
+                            <h3 id="scada-station-title" class="text-lg font-extrabold font-heading text-white mt-0.5">Stasiun Pompa Utama Umbulan</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-[10px] font-mono font-bold">
+                            PLC ONLINE
+                        </span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Unit Pompa Aktif (Duty / Standby)</span>
+                                <span id="scada-units-label" class="font-mono font-bold text-sky-300">8 Duty / 1 Standby (Total 9 Unit)</span>
+                            </div>
+                            <input id="scada-units-range" type="range" min="0" max="9" value="8" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Frekuensi VFD Motor (380 V &bull; 450 kW)</span>
+                                <span id="scada-hz-label" class="font-mono font-bold text-emerald-300">50.0 Hz</span>
+                            </div>
+                            <input id="scada-hz-range" type="range" min="35" max="50" step="0.5" value="50" class="w-full accent-emerald-400 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Bukaan Motorized Valve Header</span>
+                                <span id="scada-valve-label" class="font-mono font-bold text-cyan-300">100%</span>
+                            </div>
+                            <input id="scada-valve-range" type="range" min="20" max="100" step="5" value="100" class="w-full accent-cyan-400 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Water Quality Telemetry Row -->
+                    <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Sensor Kualitas Air Real-Time</span>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">pH Air</span>
+                                <span id="scada-ph" class="text-base font-black font-mono text-emerald-300">7.35</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">Kekeruhan</span>
+                                <span id="scada-ntu" class="text-base font-black font-mono text-sky-300">0.42 NTU</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800">
+                                <span class="text-[10px] text-slate-400 block">TDS</span>
+                                <span id="scada-tds" class="text-base font-black font-mono text-cyan-300">180 ppm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Telemetry Readout & 18 RTU Matrix -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <div data-tilt data-tilt-max="7" data-tilt-z="10" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block">Debit Air</span>
+                            <span id="scada-flow" class="text-xl sm:text-2xl font-black font-mono text-white mt-1 block">4.000 L/s</span>
+                            <span class="text-[10px] text-slate-400 mt-0.5 block">500 L/s (Umbulan) &bull; 250 L/s (Booster)</span>
+                        </div>
+                        <div data-tilt data-tilt-max="7" data-tilt-z="10" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block">Tekanan Header</span>
+                            <span id="scada-pressure" class="text-xl sm:text-2xl font-black font-mono text-white mt-1 block">12.4 bar</span>
+                            <span class="text-[10px] text-slate-400 mt-0.5 block">Proteksi Surge Tank: <strong id="scada-surge-status" class="text-emerald-300">SIAGA AKTIF</strong></span>
+                        </div>
+                        <div data-tilt data-tilt-max="7" data-tilt-z="10" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">Arus / Panel MCC</span>
+                            <span id="scada-current" class="text-xl sm:text-2xl font-black font-mono text-white mt-1 block">865 A</span>
+                            <span id="scada-panel-sub" class="text-[10px] text-slate-400 mt-0.5 block">Panel MCC 1000 A &bull; 380 V &bull; 450 kW/unit</span>
+                        </div>
+                        <div data-tilt data-tilt-max="7" data-tilt-z="10" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">Status VFD &amp; Valve</span>
+                            <span id="scada-vfd-status" class="text-sm sm:text-base font-black font-mono text-emerald-300 mt-1.5 block">RUNNING &bull; Valve 100%</span>
+                            <span class="text-[10px] text-slate-400 mt-1 block">Motorized Valve Terintegrasi</span>
+                        </div>
+                    </div>
+
+                    <!-- 18-Node RTU Rumah Meter Telemetry Matrix -->
+                    <div class="bg-slate-900/85 border border-slate-800 rounded-3xl p-5 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 block">Konektivitas RTU &amp; Telemetri 97 KM</span>
+                                <h4 class="text-sm font-extrabold text-white font-heading">18 Titik Rumah Meter Online (Klik untuk fokus)</h4>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                                18 / 18 RTU ONLINE
+                            </span>
+                        </div>
+                        <div id="scada-rtu-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Cards: Carbon Steel Pipeline, Protective Coating, Surge Tank, Operating Pressure -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-reveal>
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="10" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 space-y-2">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Pipa Baja Karbon 97 KM</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Material Baja Karbon (Carbon Steel) berdiameter Ø 1.800 mm hingga Ø 1.100 mm di jalur transmisi bertekanan hulu–hilir.
+                    </p>
+                </div>
+
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="10" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 space-y-2">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Lapisan Proteksi Anti-Korosi</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Pelapisan internal food-grade cement mortar/epoxy serta lapisan proteksi eksternal dan sistem proteksi katodik.
+                    </p>
+                </div>
+
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="10" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 space-y-2">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                        <i class="fa-solid fa-gauge-simple-high"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Surge Tank Anti-Water Hammer</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Tangki peredam tekanan transien (anti-water hammer) menjaga kestabilan pipa baja saat start/stop pompa 450 kW.
+                    </p>
+                </div>
+
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="10" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 space-y-2">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-sm">Tekanan Operasi &amp; Tenaga</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Tekanan operasi normal 4,5 &ndash; 14,5 bar didukung daya 380 V &bull; 450 kW dengan panel MCC 1.000 A di tiap unit pompa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="about-kami" class="py-20 md:py-24 px-5 sm:px-8 lg:px-12 bg-gradient-to-b from-sky-50/50 via-blue-50/30 to-white border-t border-slate-200/70 scroll-mt-20">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
 
             
-            <div class="lg:col-span-6">
+            <div class="lg:col-span-6" data-depth="0.1" data-reveal>
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="col-span-2 relative h-56 sm:h-64 rounded-3xl overflow-hidden shadow-lg border border-sky-100 group">
+                    <div data-tilt data-tilt-max="5" data-tilt-z="8" class="col-span-2 relative h-56 sm:h-64 rounded-3xl overflow-hidden shadow-lg border border-sky-100 group">
                         <img src="images/spam_umbulan_facility.jpg"
                              alt="Instalasi Utama Pipa Transmisi & Surge Tank SPAM Umbulan"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1546,7 +1837,7 @@
                         </div>
                     </div>
 
-                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
+                    <div data-tilt data-tilt-max="6" data-tilt-z="8" class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
                         <img src="images/uji.jpeg"
                              alt="Pengujian Kualitas Air SPAM Umbulan"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1556,7 +1847,7 @@
                         </div>
                     </div>
 
-                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
+                    <div data-tilt data-tilt-max="6" data-tilt-z="8" class="relative h-44 rounded-2xl overflow-hidden shadow-md border border-slate-200/80 group">
                         <img src="images/tbm.jpeg"
                              alt="Koordinasi Operasional SPAM Umbulan"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
@@ -1584,7 +1875,7 @@
                 </p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
+                    <div data-tilt data-tilt-max="6" data-tilt-z="10" class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
                         <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-handshake text-lg"></i>
                         </div>
@@ -1594,7 +1885,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
+                    <div data-tilt data-tilt-max="6" data-tilt-z="10" class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-sky-300 transition">
                         <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-house-chimney-window text-lg"></i>
                         </div>
@@ -1621,9 +1912,9 @@
                 <p class="text-slate-500 text-sm max-w-md">Air minum disalurkan melalui jalur transmisi sepanjang 97 km ke PDAM di 5 wilayah Jawa Timur.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7" data-reveal>
                 
-                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="12" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden relative bg-slate-100">
                         <img src="images/spam_umbulan_facility.jpg"
                              alt="Layanan Pasuruan & Intake Umbulan"
@@ -1647,7 +1938,7 @@
                 </div>
 
                 
-                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="12" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden relative bg-slate-100">
                         <img src="images/pdam.webp"
                              alt="Layanan Surabaya & Sidoarjo"
@@ -1671,7 +1962,7 @@
                 </div>
 
                 
-                <div class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
+                <div data-tilt data-tilt-max="6.5" data-tilt-z="12" class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col">
                     <div class="h-52 overflow-hidden relative bg-slate-100">
                         <img src="images/booster.jpeg"
                              alt="Stasiun Booster & Layanan Kabupaten Gresik"
@@ -1764,254 +2055,7 @@
     
     
     
-    <script>
-        document.getElementById('copyright-year').textContent = new Date().getFullYear();
-
-        // Bayangan navbar saat halaman digulir
-        const mainNavbar = document.getElementById('main-navbar');
-        window.addEventListener('scroll', () => {
-            if (!mainNavbar) return;
-            if (window.scrollY > 12) {
-                mainNavbar.classList.add('shadow-md', 'shadow-slate-900/5');
-            } else {
-                mainNavbar.classList.remove('shadow-md', 'shadow-slate-900/5');
-            }
-        }, { passive: true });
-
-        // Mobile Drawer Navigation
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileDrawer = document.getElementById('mobile-drawer');
-        const mobileDrawerContent = document.getElementById('mobile-drawer-content');
-        const closeDrawerBtn = document.getElementById('close-drawer-btn');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        function openMenu() {
-            mobileDrawer.classList.remove('hidden');
-            setTimeout(() => {
-                mobileDrawer.classList.add('opacity-100');
-                mobileDrawerContent.classList.remove('translate-x-full');
-            }, 10);
-        }
-
-        function closeMenu() {
-            mobileDrawerContent.classList.add('translate-x-full');
-            mobileDrawer.classList.remove('opacity-100');
-            setTimeout(() => {
-                mobileDrawer.classList.add('hidden');
-            }, 300);
-        }
-
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
-        if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeMenu);
-        if (mobileDrawer) mobileDrawer.addEventListener('click', (e) => {
-            if (e.target === mobileDrawer) closeMenu();
-        });
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-        // Logika Animasi Scroll Pipa 97 KM & 18 Rumah Meter
-        const pipelineContainer = document.getElementById('pipeline-container');
-        const pipeWaterFill = document.getElementById('pipe-water-fill');
-        const miniProgressFill = document.getElementById('mini-progress-fill');
-        const hudKm = document.getElementById('hud-km');
-        const hudStation = document.getElementById('hud-station');
-        const hudDiameter = document.getElementById('hud-diameter');
-        const rmNodes = document.querySelectorAll('.rm-node');
-        const rmIndicators = document.querySelectorAll('.rm-node .rm-indicator');
-
-        let currentPipelineProgress = 0;
-
-        function updatePipelineOnScroll() {
-            if (!pipelineContainer) return;
-
-            const rect = pipelineContainer.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            const startTrigger = windowHeight * 0.72;
-            const totalDistance = rect.height;
-            const distanceCovered = startTrigger - rect.top;
-
-            let progress = distanceCovered / totalDistance;
-            progress = Math.max(0, Math.min(1, progress));
-            currentPipelineProgress = progress;
-
-            const percentHeight = (progress * 100).toFixed(1);
-            const currentKm = (progress * 97.0).toFixed(1);
-
-            if (pipeWaterFill) pipeWaterFill.style.height = `${percentHeight}%`;
-            if (miniProgressFill) miniProgressFill.style.width = `${Math.max(2, percentHeight)}%`;
-            if (hudKm) hudKm.textContent = `${currentKm} KM`;
-
-            const waterHeadY = pipeWaterFill ? pipeWaterFill.getBoundingClientRect().bottom : 0;
-
-            let lastActiveStation = 'Mata Air Umbulan (Hulu Transmisi)';
-            let lastActiveDiam = 'Ø 1.800 mm';
-            let leadingNode = null;
-
-            rmNodes.forEach((node, index) => {
-                const indicator = rmIndicators[index];
-                if (!indicator || node.offsetParent === null) return;
-
-                const indRect = indicator.getBoundingClientRect();
-                const indicatorCenterY = indRect.top + (indRect.height / 2);
-
-                if (waterHeadY >= indicatorCenterY) {
-                    node.classList.add('active-flow');
-                    lastActiveStation = node.getAttribute('data-name');
-                    lastActiveDiam = node.getAttribute('data-diam') || lastActiveDiam;
-                    leadingNode = node;
-                } else {
-                    node.classList.remove('active-flow', 'current-flow');
-                }
-            });
-
-            rmNodes.forEach(node => node.classList.remove('current-flow'));
-            if (leadingNode && progress < 0.98) {
-                leadingNode.classList.add('current-flow');
-            }
-
-            if (progress >= 0.98) {
-                lastActiveStation = 'Reservoir Giri Gresik (Hilir Transmisi 97 KM)';
-                lastActiveDiam = 'Ø 1.100 mm';
-            }
-
-            if (hudStation) hudStation.textContent = lastActiveStation;
-            if (hudDiameter) hudDiameter.textContent = lastActiveDiam;
-        }
-
-        window.addEventListener('scroll', updatePipelineOnScroll, { passive: true });
-        window.addEventListener('resize', updatePipelineOnScroll, { passive: true });
-        setTimeout(updatePipelineOnScroll, 100);
-
-        // Klik pada kartu Rumah Meter untuk men-scroll ke tengah layar
-        function focusStation(no) {
-            const target = document.getElementById(`station-node-${no}`);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        // Auto-Scroll Aliran Pipa Smooth (60/120 FPS)
-        const AUTO_SCROLL_SPEED = 400;
-        let autoScrollRaf = null;
-        let isAutoScrolling = false;
-        let lastAutoScrollTime = 0;
-        let autoScrollStartTime = 0;
-
-        function toggleAutoScroll() {
-            if (!isAutoScrolling) {
-                if (currentPipelineProgress >= 0.95) {
-                    const jalurSection = document.getElementById('jalur-pipa');
-                    if (jalurSection) {
-                        const targetY = jalurSection.getBoundingClientRect().top + window.scrollY;
-                        window.scrollTo({ top: targetY, behavior: 'instant' });
-                        updatePipelineOnScroll();
-                    }
-                }
-                startAutoScroll();
-            } else {
-                stopAutoScroll();
-            }
-        }
-
-        function startAutoScroll() {
-            if (isAutoScrolling) return;
-            isAutoScrolling = true;
-            autoScrollStartTime = performance.now();
-            document.documentElement.classList.remove('scroll-smooth');
-
-            const btnText = document.getElementById('btn-auto-text');
-            const btnIcon = document.getElementById('btn-auto-icon');
-            if (btnText) btnText.textContent = 'Jeda Aliran';
-            if (btnIcon) btnIcon.className = 'fa-solid fa-pause text-[10px]';
-
-            if (pipelineContainer) pipelineContainer.classList.add('pipeline-fast-flow');
-
-            if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
-            lastAutoScrollTime = performance.now();
-
-            function autoScrollStep(currentTime) {
-                if (!isAutoScrolling) return;
-
-                const deltaTime = Math.min(currentTime - lastAutoScrollTime, 64);
-                lastAutoScrollTime = currentTime;
-
-                const scrollAmount = (AUTO_SCROLL_SPEED * deltaTime) / 1000;
-                window.scrollBy({ top: scrollAmount, behavior: 'instant' });
-
-                if (currentPipelineProgress >= 0.99 || (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 10)) {
-                    stopAutoScroll();
-                    return;
-                }
-
-                autoScrollRaf = requestAnimationFrame(autoScrollStep);
-            }
-
-            autoScrollRaf = requestAnimationFrame(autoScrollStep);
-        }
-
-        function stopAutoScroll() {
-            isAutoScrolling = false;
-            document.documentElement.classList.add('scroll-smooth');
-
-            if (pipelineContainer) pipelineContainer.classList.remove('pipeline-fast-flow');
-            if (autoScrollRaf) {
-                cancelAnimationFrame(autoScrollRaf);
-                autoScrollRaf = null;
-            }
-            const btnText = document.getElementById('btn-auto-text');
-            const btnIcon = document.getElementById('btn-auto-icon');
-            if (btnText) btnText.textContent = 'Alirkan Otomatis';
-            if (btnIcon) btnIcon.className = 'fa-solid fa-play text-[10px]';
-        }
-
-        function resetToHulu() {
-            stopAutoScroll();
-            const jalurSection = document.getElementById('jalur-pipa');
-            if (jalurSection) {
-                jalurSection.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        window.addEventListener('wheel', (e) => {
-            if (isAutoScrolling && (performance.now() - autoScrollStartTime > 300) && Math.abs(e.deltaY) > 10) {
-                stopAutoScroll();
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchmove', () => {
-            if (isAutoScrolling && (performance.now() - autoScrollStartTime > 300)) {
-                stopAutoScroll();
-            }
-        }, { passive: true });
-
-        // Filter Wilayah Rumah Meter
-        function filterRegion(region) {
-            const buttons = document.querySelectorAll('.region-filter-btn');
-            buttons.forEach(btn => {
-                if (btn.getAttribute('data-region') === region) {
-                    btn.className = 'region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-xs cursor-pointer';
-                } else {
-                    btn.className = 'region-filter-btn px-4 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-blue-600 cursor-pointer';
-                }
-            });
-
-            rmNodes.forEach(node => {
-                const nodeRegion = node.getAttribute('data-region');
-                if (region === 'all' || nodeRegion === region) {
-                    node.style.display = 'flex';
-                } else {
-                    node.style.display = 'none';
-                }
-            });
-
-            if (region !== 'all') {
-                const firstNodeInRegion = document.querySelector(`.rm-node[data-region="${region}"]`);
-                if (firstNodeInRegion) {
-                    firstNodeInRegion.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-            setTimeout(updatePipelineOnScroll, 150);
-        }
-    </script>
+    <script type="module" src="/src/main.ts"></script>
 
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-auto"></div>
 </body>
