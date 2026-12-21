@@ -1,9 +1,9 @@
 {
   "name": "portfolio-meta-umbulan",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "Website interaktif 3D PT. Meta Adhya Tirta Umbulan - KPBU SPAM Umbulan",
+  "description": "Aplikasi Web 3D Digital Twin Operasional Hulu-ke-Hilir PT Meta Adhya Tirta Umbulan berbasis Three.js",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
