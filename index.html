@@ -4,253 +4,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#06101c" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description"
-    content="Aplikasi Web 3D Digital Twin Operasional Hulu-ke-Hilir PT Meta Adhya Tirta Umbulan — KPBU SPAM Regional Umbulan 4.000 L/detik sepanjang 97 KM." />
-  <title>PT Meta Adhya Tirta Umbulan — 3D End-to-End Operational Digital Twin (Three.js)</title>
+    content="Sistem Visualisasi Teknis 3D Hulu-ke-Hilir PT Meta Adhya Tirta Umbulan — KPBU SPAM Regional Umbulan 4.000 L/detik sepanjang 97 KM." />
+  <title>PT Meta Adhya Tirta Umbulan — Sistem Operasional 3D SPAM Umbulan</title>
   <link rel="icon" type="image/png" href="images/iconfav.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
     rel="stylesheet" />
 </head>
 
 <body>
   <div id="app-root">
-    <!-- Full-Viewport Three.js WebGL Stage -->
-    <div id="viewport-stage">
-      <canvas id="umbulan-3d-canvas"
-        aria-label="Visualisasi 3D Hulu ke Hilir Sistem Operasional PT Meta Adhya Tirta Umbulan"></canvas>
-      <div id="pins-overlay"></div>
-    </div>
-
-    <!-- Top Command Navigation Bar -->
+    <!-- Flush Top Architectural Header -->
     <header class="hud-topbar">
       <div class="brand-cluster">
-        <img src="images/iconfav.png" alt="Logo PT Meta Adhya Tirta Umbulan" class="brand-logo" />
+        <img src="images/iconfav.png" alt="PT Meta Adhya Tirta Umbulan" class="brand-logo" />
         <div>
-          <div class="brand-title">PT META ADHYA TIRTA UMBULAN</div>
-          <div class="brand-sub">3D OPERATIONAL SYSTEM • HULU KE HILIR • 4.000 L/s • 97 KM</div>
+          <div class="brand-title">PT Meta Adhya Tirta Umbulan</div>
+          <div class="brand-sub">SPAM Regional Umbulan · 4.000 L/s · Koridor 97 KM</div>
         </div>
       </div>
 
       <nav class="stage-nav" aria-label="Tahapan Operasional Hulu ke Hilir">
-        <button type="button" class="hud-btn is-active" id="btn-stage-overview">Ikhtisar 3D</button>
-        <button type="button" class="hud-btn" data-stage-btn="hulu">01 • Hulu (Intake)</button>
-        <button type="button" class="hud-btn" data-stage-btn="pengolahan">02 • Pengolahan &amp; Pompa</button>
-        <button type="button" class="hud-btn" data-stage-btn="transmisi">03 • Transmisi &amp; Kontrol</button>
-        <button type="button" class="hud-btn" data-stage-btn="hilir">04 • Hilir (Distribusi)</button>
+        <button type="button" class="hud-btn is-active" id="btn-stage-overview">Ikhtisar</button>
+        <button type="button" class="hud-btn" data-stage-btn="hulu">1. Hulu</button>
+        <button type="button" class="hud-btn" data-stage-btn="pengolahan">2. Pengolahan</button>
+        <button type="button" class="hud-btn" data-stage-btn="transmisi">3. Transmisi</button>
+        <button type="button" class="hud-btn" data-stage-btn="hilir">4. Hilir</button>
       </nav>
 
       <div class="action-cluster">
-        <button type="button" class="hud-btn" id="btn-toggle-cutaway" title="Tampilkan irisan internal pipa, pompa & bejana">
-          Cutaway / X-Ray
+        <button type="button" class="hud-btn" id="btn-toggle-cutaway" title="Tampilkan penampang internal pipa, pompa & bejana">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="12" height="10" rx="1.5" />
+            <line x1="8" y1="2" x2="8" y2="14" stroke-dasharray="2 1.5" />
+          </svg>
+          <span>Irisan X-Ray</span>
         </button>
-        <button type="button" class="hud-btn is-active" id="btn-toggle-flow" title="Tampilkan partikel aliran air">
-          Aliran Fluida
+        <button type="button" class="hud-btn is-active" id="btn-toggle-flow" title="Tampilkan vektor aliran fluida">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 5.5h9.5M9.5 3.5l2 2-2 2M2 10.5h11.5M11.5 8.5l2 2-2 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Aliran</span>
         </button>
         <button type="button" class="hud-btn is-accent" id="btn-toggle-tour">
-          ▶ Tur Hulu → Hilir
+          <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12">
+            <path d="M4.5 3.2l8.3 4.8-8.3 4.8V3.2z" />
+          </svg>
+          <span id="lbl-tour-btn">Tur Hulu–Hilir</span>
         </button>
-        <button type="button" class="hud-btn" id="btn-open-rm-modal">
-          18 Rumah Meter
-        </button>
-        <button type="button" class="hud-btn" id="btn-open-profile-modal">
-          Profil &amp; KPBU
-        </button>
+        <button type="button" class="hud-btn" id="btn-open-rm-modal">18 Rumah Meter</button>
+        <button type="button" class="hud-btn" id="btn-open-profile-modal">Profil KPBU</button>
       </div>
     </header>
 
-    <!-- Reopen Buttons when Side Docks are Collapsed -->
-    <button type="button" id="btn-reopen-left" class="dock-toggle-tab" style="display: none;">
-      ⚙ Simulator Proses
+    <!-- Full-Viewport Three.js Daylight Architectural Stage -->
+    <div id="viewport-stage">
+      <canvas id="umbulan-3d-canvas"
+        aria-label="Visualisasi Teknis 3D Hulu ke Hilir Sistem Operasional PT Meta Adhya Tirta Umbulan"></canvas>
+      <div class="viewport-vignette"></div>
+      <span class="viewport-corner tl"></span>
+      <span class="viewport-corner tr"></span>
+      <span class="viewport-corner bl"></span>
+      <span class="viewport-corner br"></span>
+      <div class="viewport-datum-caption">
+        <span class="datum-scale-bar"></span>
+        <span>MAQUETTE SPAM UMBULAN · ELEVASI +33,0 MDPL (WINONGAN) → +24,0 MDPL (GIRI GRESIK)</span>
+      </div>
+      <div id="pins-overlay"></div>
+    </div>
+
+    <!-- Slim Top-Center Live Telemetry Bar (Visible cleanly when side sheets are closed) -->
+    <div class="corridor-summary-bar" aria-label="Ringkasan Telemetri Koridor">
+      <span class="summary-metric">Debit <strong id="strip-flow">4.000 L/s</strong></span>
+      <span class="summary-sep"></span>
+      <span class="summary-metric">Header Hulu <strong id="strip-pressure">12.4 bar</strong></span>
+      <span class="summary-sep"></span>
+      <span class="summary-metric">Pompa KSB <strong id="strip-pumps">8/9 Operasi</strong></span>
+      <span class="summary-sep"></span>
+      <span class="summary-metric">Offtake <strong id="strip-rm">18 Rumah Meter</strong></span>
+    </div>
+
+    <!-- Reopen Tabs (Visible by default because both side sheets start closed) -->
+    <button type="button" id="btn-reopen-left" class="dock-toggle-tab" style="display: inline-flex;">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="2" y1="4" x2="14" y2="4" /><circle cx="6" cy="4" r="1.5" fill="currentColor" />
+        <line x1="2" y1="11" x2="14" y2="11" /><circle cx="11" cy="11" r="1.5" fill="currentColor" />
+      </svg>
+      <span>Parameter Hidraulik</span>
     </button>
-    <button type="button" id="btn-reopen-right" class="dock-toggle-tab" style="display: none;">
-      🔍 Inspeksi Komponen
+    <button type="button" id="btn-reopen-right" class="dock-toggle-tab" style="display: inline-flex;">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2.5" y="2" width="11" height="12" rx="1.5" />
+        <line x1="5" y1="5.5" x2="11" y2="5.5" /><line x1="5" y1="8.5" x2="11" y2="8.5" />
+      </svg>
+      <span>Lembar Spesifikasi</span>
     </button>
 
-    <!-- Left Dock: End-to-End Hydraulic & Process Simulator -->
-    <aside id="dock-left" class="hud-dock-left" aria-label="Simulator Hidraulik & Proses">
+    <!-- Left Technical Sheet: Starts CLOSED by default on initial load -->
+    <aside id="dock-left" class="hud-dock-left is-collapsed" aria-label="Parameter Hidraulik dan SCADA">
       <div class="dock-header">
-        <span class="dock-kicker">SIMULATOR HIDRAULIK &amp; SCADA</span>
-        <button type="button" class="hud-btn" id="btn-collapse-left" aria-label="Sembunyikan panel kiri">✕</button>
+        <span class="dock-kicker">Parameter Operasi &amp; Hidraulik</span>
+        <button type="button" class="hud-btn icon-btn" id="btn-collapse-left" aria-label="Tutup panel parameter">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
       <div class="dock-scroll">
-        <div class="panel-card">
-          <div class="section-heading">SKENARIO OPERASIONAL</div>
+        <div class="sheet-section">
+          <div class="section-heading">Pembacaan Sistem Real-Time</div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label">Debit Sadap Hulu</span>
+              <span id="kpi-intake-flow" class="kpi-value">4.000 L/s</span>
+              <span id="kpi-weir-sub" class="kpi-sub">Limpas: 550 L/s</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Tekanan Hulu / Booster</span>
+              <span id="kpi-pressures" class="kpi-value">12.4 / 9.8 bar</span>
+              <span id="kpi-velocity-sub" class="kpi-sub">Alir: 1.57 m/s</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Beban &amp; Panel 1000A</span>
+              <span id="kpi-power" class="kpi-value">3.60 MW</span>
+              <span id="kpi-amp-sub" class="kpi-sub">860 A · 0.250 kWh/m³</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Residu Klor KM 97</span>
+              <span id="kpi-chlorine" class="kpi-value">0.31 mg/L</span>
+              <span id="kpi-surge-sub" class="kpi-sub">Surge: SIAGA STABIL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="section-heading">Mode Operasi</div>
           <div class="scenario-grid">
-            <button type="button" class="scenario-btn is-active" data-scenario="normal">Operasi Penuh 4.000 L/s</button>
-            <button type="button" class="scenario-btn" data-scenario="startup">Start-Up &amp; Ramp VFD</button>
-            <button type="button" class="scenario-btn" data-scenario="water-hammer">Transien Water Hammer</button>
-            <button type="button" class="scenario-btn" data-scenario="maintenance">Isolasi Pemeliharaan</button>
+            <button type="button" class="scenario-btn is-active" data-scenario="normal">Operasi Penuh</button>
+            <button type="button" class="scenario-btn" data-scenario="startup">Start-Up VFD</button>
+            <button type="button" class="scenario-btn" data-scenario="water-hammer">Uji Water Hammer</button>
+            <button type="button" class="scenario-btn" data-scenario="maintenance">Isolasi Seksi</button>
           </div>
           <div id="scenario-banner" class="banner-pill">
-            Operasi Penuh 24/7 • Aliran Curah 4.000 L/s Terkendali SCADA
+            Operasi Penuh 24/7 · Aliran Curah 4.000 L/s Terkendali SCADA
           </div>
         </div>
 
-        <div class="panel-card" style="display: flex; flex-direction: column; gap: 9px;">
-          <div class="section-heading">KENDALI PARAMETER PROSES</div>
-
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Pompa Utama KSB RDLO</span>
-              <span id="lbl-ctrl-pumps" class="slider-val">8 Duty / 1 Stby</span>
+        <div class="sheet-section">
+          <div class="section-heading">Setelan Pompa, VFD &amp; Katup</div>
+          <div class="sliders-stack">
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>Pompa Utama KSB RDLO</span>
+                <span id="lbl-ctrl-pumps" class="slider-val">8 Duty / 1 Stby</span>
+              </div>
+              <input id="ctrl-main-pumps" type="range" min="0" max="8" step="1" value="8" />
             </div>
-            <input id="ctrl-main-pumps" type="range" min="0" max="8" step="1" value="8" />
-          </div>
 
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Frekuensi VFD Schneider</span>
-              <span id="lbl-ctrl-vfd" class="slider-val">50.0 Hz</span>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>Frekuensi VFD Schneider</span>
+                <span id="lbl-ctrl-vfd" class="slider-val">50.0 Hz</span>
+              </div>
+              <input id="ctrl-vfd-hz" type="range" min="35" max="50" step="0.5" value="50" />
             </div>
-            <input id="ctrl-vfd-hz" type="range" min="35" max="50" step="0.5" value="50" />
-          </div>
 
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Dosis Klorinasi Hulu</span>
-              <span id="lbl-ctrl-cl2" class="slider-val">0.80 mg/L</span>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>Dosis Klorinasi Hulu</span>
+                <span id="lbl-ctrl-cl2" class="slider-val">0.80 mg/L</span>
+              </div>
+              <input id="ctrl-cl2-dose" type="range" min="0.4" max="1.4" step="0.05" value="0.8" />
             </div>
-            <input id="ctrl-cl2-dose" type="range" min="0.4" max="1.4" step="0.05" value="0.8" />
-          </div>
 
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Katup Utama Transmisi</span>
-              <span id="lbl-ctrl-valve" class="slider-val">100%</span>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>Bukaan Katup Transmisi</span>
+                <span id="lbl-ctrl-valve" class="slider-val">100%</span>
+              </div>
+              <input id="ctrl-main-valve" type="range" min="15" max="100" step="5" value="100" />
             </div>
-            <input id="ctrl-main-valve" type="range" min="15" max="100" step="5" value="100" />
-          </div>
 
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Pompa Booster Hilir</span>
-              <span id="lbl-ctrl-booster" class="slider-val">4 Duty / 1 Stby</span>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <span>Pompa Booster Hilir</span>
+                <span id="lbl-ctrl-booster" class="slider-val">4 Duty / 1 Stby</span>
+              </div>
+              <input id="ctrl-booster-pumps" type="range" min="0" max="4" step="1" value="4" />
             </div>
-            <input id="ctrl-booster-pumps" type="range" min="0" max="4" step="1" value="4" />
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <span class="kpi-label">Debit Sadap Hulu</span>
-            <span id="kpi-intake-flow" class="kpi-value">4.000 L/s</span>
-            <span id="kpi-weir-sub" class="kpi-sub">Limpas Weir: 550 L/s</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Tekanan Hulu / Booster</span>
-            <span id="kpi-pressures" class="kpi-value">12.4 / 9.8 bar</span>
-            <span id="kpi-velocity-sub" class="kpi-sub">Kec. Pipa: 1.57 m/s</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Daya &amp; Panel 1000A</span>
-            <span id="kpi-power" class="kpi-value">3.60 MW</span>
-            <span id="kpi-amp-sub" class="kpi-sub">860 A • 0.250 kWh/m³</span>
-          </div>
-          <div class="kpi-box">
-            <span class="kpi-label">Sisa Klor Hilir KM 97</span>
-            <span id="kpi-chlorine" class="kpi-value">0.31 mg/L</span>
-            <span id="kpi-surge-sub" class="kpi-sub">Surge: SIAGA STABIL</span>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- Right Dock: Technical Component & Mechanical Anatomy Inspector -->
-    <aside id="dock-right" class="hud-dock-right" aria-label="Inspeksi Teknis Komponen 3D">
+    <!-- Right Technical Datasheet: Starts CLOSED by default on initial load -->
+    <aside id="dock-right" class="hud-dock-right is-collapsed" aria-label="Lembar Spesifikasi Komponen">
       <div class="dock-header">
-        <span id="inspector-stage-kicker" class="dock-kicker">TITIK INSPEKSI 01 / 15 • HULU</span>
-        <button type="button" class="hud-btn" id="btn-collapse-right" aria-label="Sembunyikan panel kanan">✕</button>
+        <span id="inspector-stage-kicker" class="dock-kicker">Unit 01 / 15 · Hulu</span>
+        <button type="button" class="hud-btn icon-btn" id="btn-collapse-right" aria-label="Tutup lembar spesifikasi">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
       <div class="dock-scroll">
-        <div class="panel-card">
+        <div class="sheet-section">
           <div class="stepper-bar">
-            <button type="button" class="hud-btn" id="btn-prev-node">← Sebelumnya</button>
-            <button type="button" class="hud-btn is-active" id="btn-refocus-node">Zoom 3D</button>
-            <button type="button" class="hud-btn" id="btn-next-node">Berikutnya →</button>
+            <button type="button" class="hud-btn" id="btn-prev-node">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M10 3.5L5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+            <button type="button" class="hud-btn" id="btn-refocus-node" title="Arahkan kamera ke unit ini">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="8" cy="8" r="4.5" /><line x1="8" y1="1.5" x2="8" y2="4" />
+                <line x1="8" y1="12" x2="8" y2="14.5" /><line x1="1.5" y1="8" x2="4" y2="8" />
+                <line x1="12" y1="8" x2="14.5" y2="8" />
+              </svg>
+              <span>Fokus</span>
+            </button>
+            <button type="button" class="hud-btn" id="btn-next-node">
+              <span>Berikutnya</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
           </div>
           <h2 id="inspector-title" class="inspector-title">Kolam Penurapan Mata Air</h2>
           <p id="inspector-subtitle" class="inspector-sub"></p>
           <div id="inspector-badges" class="meta-badges"></div>
         </div>
 
-        <!-- Contextual Live Telemetry for Selected Unit (+ RM Selector when viewing HL-RM) -->
-        <div id="inspector-live-box" class="panel-card"></div>
+        <div id="inspector-live-box" class="sheet-section"></div>
 
-        <div class="panel-card">
-          <div class="section-heading">ALUR FLUIDA &amp; PROSES OPERASIONAL</div>
+        <div class="sheet-section">
+          <div class="section-heading">Alur Fluida &amp; Mekanisme Kerja</div>
           <p id="inspector-process-desc" class="body-copy"></p>
         </div>
 
-        <div class="panel-card">
-          <div class="section-heading">ANATOMI MEKANIS, KATUP &amp; SAMBUNGAN</div>
+        <div class="sheet-section">
+          <div class="section-heading">Rincian Komponen Mekanis &amp; Sambungan</div>
           <div id="inspector-parts-list" class="parts-list"></div>
         </div>
 
-        <div class="panel-card">
-          <div class="section-heading">SPESIFIKASI TEKNIS KOMPONEN</div>
+        <div class="sheet-section">
+          <div class="section-heading">Data Spesifikasi Teknis</div>
           <table class="spec-table">
             <tbody id="inspector-specs-tbody"></tbody>
           </table>
         </div>
 
         <div id="inspector-photo-card" class="ref-photo-box" style="display: none;">
-          <img id="inspector-photo-img" src="" alt="Referensi Fasilitas Lapangan SPAM Umbulan" />
+          <img id="inspector-photo-img" src="" alt="Dokumentasi Fasilitas SPAM Umbulan" />
           <div id="inspector-photo-caption" class="ref-photo-caption"></div>
         </div>
       </div>
     </aside>
 
-    <!-- Bottom 15-Node Hulu-to-Hilir Quick Inspection Scrubber -->
+    <!-- Flush Bottom 15-Node Corridor Index Bar -->
     <footer class="hud-bottombar">
-      <div id="node-ribbon" class="node-ribbon" aria-label="15 Titik Inspeksi Mekanis"></div>
-      <div id="perf-readout" class="perf-readout">3D WebGL • Drag: Orbit • Scroll: Zoom • Klik Komponen: Inspeksi</div>
+      <div id="node-ribbon" class="node-ribbon" aria-label="Indeks 15 Titik Inspeksi"></div>
+      <div id="perf-readout" class="perf-readout">Three.js WebGL · Geser: Orbit · Gulir: Zoom</div>
     </footer>
 
-    <!-- Modal 1: 18 Rumah Meter Custody Transfer & 5 Regional PDAM + PIER Allocations -->
+    <!-- Modal 1: 18 Rumah Meter Custody Transfer & Regional Allocation -->
     <div id="modal-rm" class="modal-backdrop is-hidden" role="dialog" aria-modal="true"
       aria-labelledby="modal-rm-title">
       <div class="modal-window">
         <div class="modal-head">
           <div>
-            <div class="dock-kicker">TELEMETRI CUSTODY TRANSFER &amp; NERACA AIR 97 KM</div>
-            <h3 id="modal-rm-title" class="brand-title" style="font-size: 16px; margin-top: 2px;">
+            <div class="dock-kicker">Custody Transfer &amp; Neraca Air Koridor 97 KM</div>
+            <h3 id="modal-rm-title" class="brand-title" style="font-size: 15px; margin-top: 2px;">
               18 Stasiun Rumah Meter (RM 01 – RM 18) &amp; Alokasi 5 Wilayah + PIER
             </h3>
           </div>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="hud-btn is-active" id="btn-jump-rm-3d">Inspeksi Chamber 3D</button>
-            <button type="button" class="hud-btn" data-close-modal="modal-rm">Tutup ✕</button>
+            <button type="button" class="hud-btn" data-close-modal="modal-rm">Tutup</button>
           </div>
         </div>
         <div class="modal-body">
           <div>
-            <div class="section-heading">ALOKASI DISTRIBUSI REGIONAL (TOTAL KAPASITAS DESAIN 4.000 L/DETIK)</div>
+            <div class="section-heading">Alokasi Distribusi Regional (Kapasitas Desain 4.000 L/detik)</div>
             <div id="modal-alloc-grid" class="alloc-grid"></div>
           </div>
           <div>
-            <div class="section-heading">18 TITIK RUMAH METER OFFTAKE (KLIK UNTUK MEMILIH TELEMETRI STASIUN)</div>
+            <div class="section-heading">Daftar 18 Rumah Meter Offtake (Pilih Stasiun untuk Fokus Inspeksi)</div>
             <div id="modal-rm-grid" class="rm-grid"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal 2: Corporate Profile, KPBU BOT Structure & Bulk Water Business Process -->
+    <!-- Modal 2: Corporate Profile & KPBU Bulk Water Business Model -->
     <div id="modal-profile" class="modal-backdrop is-hidden" role="dialog" aria-modal="true"
       aria-labelledby="modal-profile-title">
       <div class="modal-window">
         <div class="modal-head">
           <div>
-            <div class="dock-kicker">HASIL RISET FAKTUAL KORPORAT &amp; KELEMBAGAAN KPBU</div>
-            <h3 id="modal-profile-title" class="brand-title" style="font-size: 16px; margin-top: 2px;">
-              Profil PT Meta Adhya Tirta Umbulan &amp; Proses Bisnis Air Minum Curah (AMC)
+            <div class="dock-kicker">Data Korporat &amp; Struktur Kelembagaan KPBU</div>
+            <h3 id="modal-profile-title" class="brand-title" style="font-size: 15px; margin-top: 2px;">
+              PT Meta Adhya Tirta Umbulan &amp; Skema Bisnis Air Minum Curah (AMC)
             </h3>
           </div>
-          <button type="button" class="hud-btn" data-close-modal="modal-profile">Tutup ✕</button>
+          <button type="button" class="hud-btn" data-close-modal="modal-profile">Tutup</button>
         </div>
         <div id="modal-profile-body" class="modal-body"></div>
       </div>

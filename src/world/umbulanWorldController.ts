@@ -14,6 +14,7 @@ import {
 } from '../domain/umbulanSystemData';
 import type { SystemHydraulicSnapshot } from '../simulation/hydraulicEngine';
 import { createFluidFlowSystem } from './fluidFlowSystem';
+import { buildArchitecturalEnvironment } from './architecturalEnvironment';
 import { createIndustrialMaterialLibrary } from './materials';
 import { BoltInstanceCollector } from './mechanicalPrimitives';
 import { buildZoneHilir } from './zones/buildZoneHilir';
@@ -94,20 +95,20 @@ export function createUmbulanWorldController(
   renderer.setPixelRatio(resolveRenderPixelRatio(budget));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = budget.enableShadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x06101c);
-  scene.fog = new THREE.FogExp2(0x06101c, 0.0082);
+  scene.background = new THREE.Color(0xeef3f9);
+  scene.fog = new THREE.FogExp2(0xedf2f8, 0.0028);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.72;
+  scene.environmentIntensity = 0.62;
 
-  const camera = new THREE.PerspectiveCamera(44, 1, 0.25, 220);
+  const camera = new THREE.PerspectiveCamera(43, 1, 0.25, 280);
   camera.position.set(...OVERVIEW_CAMERA.position);
 
   const controls = new OrbitControls(camera, canvas);
@@ -119,12 +120,12 @@ export function createUmbulanWorldController(
   controls.target.set(...OVERVIEW_CAMERA.target);
   controls.update();
 
-  // Lighting Setup
-  const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 0.95);
+  // Natural Daylight Architectural Studio Lighting
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xf8fafc, 2.15);
-  sunLight.position.set(18, 34, 24);
+  const sunLight = new THREE.DirectionalLight(0xfffcf5, 1.85);
+  sunLight.position.set(22, 38, 26);
   if (budget.enableShadows) {
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(budget.shadowMapSize, budget.shadowMapSize);
@@ -138,23 +139,17 @@ export function createUmbulanWorldController(
   }
   scene.add(sunLight);
 
-  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
-  rimLight.position.set(-28, 16, -22);
+  const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
+  rimLight.position.set(-28, 18, -22);
   scene.add(rimLight);
 
   // Materials & Batched Fasteners
   const mats = createIndustrialMaterialLibrary();
   const bolts = new BoltInstanceCollector();
 
-  // Continuous Corridor Base Plane
-  const groundPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(130, 56),
-    mats.terrainBase
-  );
-  groundPlane.rotation.x = -Math.PI / 2;
-  groundPlane.position.y = -0.01;
-  groundPlane.receiveShadow = true;
-  scene.add(groundPlane);
+  // Rich White-Themed Architectural Maquette Environment (Sky Dome, Plinth, Topographic Contours, River & Urban Context)
+  const archEnv = buildArchitecturalEnvironment(mats, budget);
+  scene.add(archEnv.group);
 
   // Build All 4 Connected Operational Zones
   const zoneHulu = buildZoneHulu(mats, budget, bolts);
@@ -172,11 +167,11 @@ export function createUmbulanWorldController(
   const fluidSystem = createFluidFlowSystem(budget);
   scene.add(fluidSystem.group);
 
-  // Active Selection Beacon Ring
+  // Active Selection Beacon Ring (Crisp Architectural Navy Datum)
   const selectionRingMat = new THREE.MeshBasicMaterial({
-    color: 0x38bdf8,
+    color: 0x0f4c81,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.72,
     side: THREE.DoubleSide,
   });
   const selectionBeacon = new THREE.Mesh(
@@ -495,7 +490,7 @@ export function createUmbulanWorldController(
       instancedBoltsMesh.geometry.dispose();
       selectionBeacon.geometry.dispose();
       selectionRingMat.dispose();
-      groundPlane.geometry.dispose();
+      archEnv.dispose();
       mats.dispose();
       envTex.dispose();
       pmrem.dispose();

@@ -26,12 +26,23 @@ describe('Interactive 3D HUD & Component Inspector UI Integration', () => {
 
     const shell = initAppShell(() => fakeWorld);
 
+    // Both left & right docks start closed on initial web access
+    expect(
+      document.getElementById('dock-left')?.classList.contains('is-collapsed')
+    ).toBe(true);
+    expect(
+      document.getElementById('dock-right')?.classList.contains('is-collapsed')
+    ).toBe(true);
+
     expect(document.querySelectorAll('.pin-marker')).toHaveLength(15);
     expect(document.querySelectorAll('.ribbon-pill')).toHaveLength(15);
     expect(document.getElementById('kpi-intake-flow')?.textContent).toContain('4.000');
 
-    // Step to next inspection node (HL-02 Trash Rack)
+    // Step to next inspection node (HL-02 Trash Rack) opens the right specification sheet
     document.getElementById('btn-next-node')?.click();
+    expect(
+      document.getElementById('dock-right')?.classList.contains('is-collapsed')
+    ).toBe(false);
     expect(flownNodes).toContain('trash-rack');
     expect(document.getElementById('inspector-title')?.textContent).toContain(
       'Trash Rack'

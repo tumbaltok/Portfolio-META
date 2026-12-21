@@ -34,7 +34,7 @@ export interface IndustrialMaterialLibrary {
   dispose: () => void;
 }
 
-function createProceduralGridTexture(): THREE.CanvasTexture | null {
+function createArchitecturalDraftingGridTexture(): THREE.CanvasTexture | null {
   if (
     typeof document === 'undefined' ||
     (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent))
@@ -52,10 +52,12 @@ function createProceduralGridTexture(): THREE.CanvasTexture | null {
   }
   if (!ctx) return null;
 
-  ctx.fillStyle = '#0a1420';
+  // Matte light studio drafting paper tone
+  ctx.fillStyle = '#edf1f5';
   ctx.fillRect(0, 0, 256, 256);
 
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+  // Sub-meter hairline drafting grid
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.045)';
   ctx.lineWidth = 1;
   for (let i = 0; i <= 256; i += 32) {
     ctx.beginPath();
@@ -68,25 +70,25 @@ function createProceduralGridTexture(): THREE.CanvasTexture | null {
     ctx.stroke();
   }
 
-  ctx.strokeStyle = 'rgba(14, 165, 233, 0.18)';
-  ctx.lineWidth = 2;
+  // Major datum lines
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.10)';
+  ctx.lineWidth = 1.5;
   ctx.strokeRect(0, 0, 256, 256);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(36, 14);
+  texture.repeat.set(36, 16);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
 
 /**
- * Creates a shared, memory-efficient PBR material library for all 4 operational zones
- * with instant Cutaway / X-Ray switching so internal impellers, static mixers, water cores,
- * TBM carrier pipes, and surge air cushions can be inspected without rebuilding geometry.
+ * Daylight Architectural & Industrial Maquette PBR Material Library.
+ * Calibrated for neutral white studio lighting without artificial neon glow.
  */
 export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
-  const gridTex = createProceduralGridTexture();
+  const gridTex = createArchitecturalDraftingGridTexture();
   const disposables: THREE.Material[] = [];
   const track = <T extends THREE.Material>(mat: T): T => {
     disposables.push(mat);
@@ -95,34 +97,34 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
 
   const terrainBase = track(
     new THREE.MeshStandardMaterial({
-      color: 0x0b1522,
+      color: 0xedf1f5,
       map: gridTex,
-      roughness: 0.88,
-      metalness: 0.12,
+      roughness: 0.94,
+      metalness: 0.02,
     })
   );
 
   const volcanicRock = track(
     new THREE.MeshStandardMaterial({
-      color: 0x1e2d2b,
+      color: 0x64707d,
       roughness: 0.92,
-      metalness: 0.05,
+      metalness: 0.04,
     })
   );
 
   const concreteStructural = track(
     new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      roughness: 0.82,
-      metalness: 0.06,
+      color: 0xd5dbe3,
+      roughness: 0.85,
+      metalness: 0.03,
     })
   );
 
   const concreteCutawayShell = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xa8b8c8,
-      roughness: 0.78,
-      metalness: 0.05,
+      color: 0xcbd5e1,
+      roughness: 0.8,
+      metalness: 0.03,
       transparent: false,
       opacity: 1.0,
       side: THREE.DoubleSide,
@@ -131,33 +133,33 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
 
   const asphaltRoad = track(
     new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.9,
-      metalness: 0.08,
+      color: 0x334155,
+      roughness: 0.88,
+      metalness: 0.05,
     })
   );
 
   const soilSubsurface = track(
     new THREE.MeshStandardMaterial({
-      color: 0x3b2f26,
-      roughness: 0.95,
+      color: 0x8c7a6b,
+      roughness: 0.94,
       metalness: 0.02,
     })
   );
 
   const pipeBlueSteel = track(
     new THREE.MeshStandardMaterial({
-      color: 0x0369a1,
-      roughness: 0.34,
-      metalness: 0.58,
+      color: 0x0f5c99,
+      roughness: 0.36,
+      metalness: 0.45,
     })
   );
 
   const pipeCutawayShell = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0x0284c7,
-      roughness: 0.3,
-      metalness: 0.55,
+      color: 0x1368aa,
+      roughness: 0.34,
+      metalness: 0.42,
       transparent: false,
       opacity: 1.0,
       side: THREE.DoubleSide,
@@ -166,107 +168,108 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
 
   const pipeMortarLining = track(
     new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      roughness: 0.65,
-      metalness: 0.08,
+      color: 0xf1f5f9,
+      roughness: 0.72,
+      metalness: 0.04,
     })
   );
 
   const pipeExternal3Lpe = track(
     new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
-      roughness: 0.42,
-      metalness: 0.32,
+      color: 0x1e293b,
+      roughness: 0.46,
+      metalness: 0.25,
     })
   );
 
   const flangeForgedSteel = track(
     new THREE.MeshStandardMaterial({
-      color: 0x1d4ed8,
-      roughness: 0.38,
-      metalness: 0.72,
+      color: 0x1e3a8a,
+      roughness: 0.4,
+      metalness: 0.62,
     })
   );
 
   const boltChromateSteel = track(
     new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      roughness: 0.26,
-      metalness: 0.88,
+      color: 0x94a3b8,
+      roughness: 0.28,
+      metalness: 0.85,
     })
   );
 
   const gasketEpdmDark = track(
     new THREE.MeshStandardMaterial({
-      color: 0x111827,
+      color: 0x0f172a,
       roughness: 0.92,
-      metalness: 0.05,
+      metalness: 0.04,
     })
   );
 
   const stainlessSteel = track(
     new THREE.MeshStandardMaterial({
-      color: 0xdbe4ee,
-      roughness: 0.22,
-      metalness: 0.9,
+      color: 0xc8d2dc,
+      roughness: 0.26,
+      metalness: 0.82,
     })
   );
 
   const ksbPumpRoyalBlue = track(
     new THREE.MeshStandardMaterial({
-      color: 0x1e40af,
-      roughness: 0.32,
-      metalness: 0.62,
+      color: 0x164e9f,
+      roughness: 0.34,
+      metalness: 0.52,
     })
   );
 
   const motorTealIndustrial = track(
     new THREE.MeshStandardMaterial({
-      color: 0x0f766e,
-      roughness: 0.36,
-      metalness: 0.56,
+      color: 0x115e59,
+      roughness: 0.38,
+      metalness: 0.48,
     })
   );
 
   const impellerBronze = track(
     new THREE.MeshStandardMaterial({
-      color: 0xf59e0b,
-      roughness: 0.25,
-      metalness: 0.85,
-      emissive: new THREE.Color(0x451a03),
-      emissiveIntensity: 0.2,
+      color: 0xb45309,
+      roughness: 0.28,
+      metalness: 0.78,
+      emissive: new THREE.Color(0x78350f),
+      emissiveIntensity: 0.1,
     })
   );
 
   const safetyYellow = track(
     new THREE.MeshStandardMaterial({
-      color: 0xfacc15,
-      roughness: 0.38,
-      metalness: 0.35,
+      color: 0xd99b07,
+      roughness: 0.42,
+      metalness: 0.22,
     })
   );
 
   const safetyOrange = track(
     new THREE.MeshStandardMaterial({
-      color: 0xf97316,
-      roughness: 0.4,
-      metalness: 0.32,
+      color: 0xd95b16,
+      roughness: 0.42,
+      metalness: 0.22,
     })
   );
 
   const actuatorDarkGrey = track(
     new THREE.MeshStandardMaterial({
       color: 0x334155,
-      roughness: 0.42,
-      metalness: 0.68,
+      roughness: 0.46,
+      metalness: 0.58,
     })
   );
 
   const surgeVesselWhite = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xf1f5f9,
-      roughness: 0.28,
-      metalness: 0.22,
+      color: 0xfafcff,
+      roughness: 0.32,
+      metalness: 0.1,
+      clearcoat: 0.25,
       transparent: false,
       opacity: 1.0,
       side: THREE.DoubleSide,
@@ -275,11 +278,11 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
 
   const gfsCobaltTank = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0x0f2547,
-      roughness: 0.16,
-      metalness: 0.48,
-      clearcoat: 0.75,
-      clearcoatRoughness: 0.14,
+      color: 0x122b49,
+      roughness: 0.2,
+      metalness: 0.4,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.18,
       transparent: false,
       opacity: 1.0,
       side: THREE.DoubleSide,
@@ -288,74 +291,70 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
 
   const cabinetLightGrey = track(
     new THREE.MeshStandardMaterial({
-      color: 0xcbd5e1,
-      roughness: 0.46,
-      metalness: 0.35,
+      color: 0xe2e8f0,
+      roughness: 0.5,
+      metalness: 0.2,
     })
   );
 
   const schneiderGreen = track(
     new THREE.MeshStandardMaterial({
-      color: 0x10b981,
-      roughness: 0.35,
-      metalness: 0.25,
-      emissive: new THREE.Color(0x059669),
-      emissiveIntensity: 0.35,
+      color: 0x15803d,
+      roughness: 0.38,
+      metalness: 0.18,
+      emissive: new THREE.Color(0x166534),
+      emissiveIntensity: 0.18,
     })
   );
 
   const chemicalTankHdpe = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xd9f99d,
-      roughness: 0.28,
+      color: 0xeef2e6,
+      roughness: 0.35,
+      metalness: 0.04,
+      transparent: true,
+      opacity: 0.88,
+    })
+  );
+
+  const rawSpringWater = track(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x0284c7,
+      roughness: 0.14,
+      metalness: 0.06,
+      transparent: true,
+      opacity: 0.76,
+    })
+  );
+
+  const treatedWaterCore = track(
+    new THREE.MeshPhysicalMaterial({
+      color: 0x0369a1,
+      emissive: new THREE.Color(0x075985),
+      emissiveIntensity: 0.18,
+      roughness: 0.18,
       metalness: 0.05,
       transparent: true,
       opacity: 0.84,
     })
   );
 
-  const rawSpringWater = track(
-    new THREE.MeshPhysicalMaterial({
-      color: 0x06b6d4,
-      emissive: new THREE.Color(0x0891b2),
-      emissiveIntensity: 0.28,
-      roughness: 0.12,
-      metalness: 0.08,
-      transparent: true,
-      opacity: 0.82,
-    })
-  );
-
-  const treatedWaterCore = track(
-    new THREE.MeshPhysicalMaterial({
-      color: 0x38bdf8,
-      emissive: new THREE.Color(0x0284c7),
-      emissiveIntensity: 0.45,
-      roughness: 0.15,
-      metalness: 0.05,
-      transparent: true,
-      opacity: 0.88,
-    })
-  );
-
   const compressedAirCushion = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xe0f2fe,
-      emissive: new THREE.Color(0x7dd3fc),
-      emissiveIntensity: 0.22,
-      roughness: 0.2,
+      color: 0x93c5fd,
+      roughness: 0.25,
       metalness: 0.0,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.38,
     })
   );
 
   function setCutawayMode(enabled: boolean): void {
     const shells: Array<{ mat: THREE.MeshPhysicalMaterial; opacity: number }> = [
-      { mat: concreteCutawayShell, opacity: 0.22 },
-      { mat: pipeCutawayShell, opacity: 0.24 },
-      { mat: surgeVesselWhite, opacity: 0.24 },
-      { mat: gfsCobaltTank, opacity: 0.26 },
+      { mat: concreteCutawayShell, opacity: 0.24 },
+      { mat: pipeCutawayShell, opacity: 0.22 },
+      { mat: surgeVesselWhite, opacity: 0.26 },
+      { mat: gfsCobaltTank, opacity: 0.24 },
     ];
 
     for (const item of shells) {
@@ -365,8 +364,8 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
       item.mat.needsUpdate = true;
     }
 
-    treatedWaterCore.emissiveIntensity = enabled ? 0.85 : 0.45;
-    impellerBronze.emissiveIntensity = enabled ? 0.65 : 0.2;
+    treatedWaterCore.emissiveIntensity = enabled ? 0.38 : 0.18;
+    impellerBronze.emissiveIntensity = enabled ? 0.32 : 0.1;
   }
 
   function dispose(): void {
@@ -405,7 +404,7 @@ export function createIndustrialMaterialLibrary(): IndustrialMaterialLibrary {
     rawSpringWater,
     treatedWaterCore,
     compressedAirCushion,
-    highlightEmissive: new THREE.Color(0x38bdf8),
+    highlightEmissive: new THREE.Color(0x0f4c81),
     setCutawayMode,
     dispose,
   };

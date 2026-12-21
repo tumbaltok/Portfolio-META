@@ -1084,6 +1084,6 @@ export const OFFTAKE_STATIONS: readonly OfftakeStationSpec[] = [
 ];
 
 export const OVERVIEW_CAMERA = {
-  position: [0.0, 24.5, 47.0] as const,
-  target: [1.0, 1.8, -0.4] as const,
+  position: [-1.5, 14.8, 46.5] as const,
+  target: [0.5, 2.6, -2.0] as const,
 };

@@ -51,15 +51,15 @@ export function createFluidFlowSystem(budget: QualityBudget): FluidFlowSystemCon
   const segments: FlowPathSegment[] = [
     {
       curve: trunkCurve,
-      colorStart: new THREE.Color(0x2dd4bf), // Raw volcanic spring aqua
-      colorEnd: new THREE.Color(0x38bdf8), // Pressurized chlorinated drinking water
+      colorStart: new THREE.Color(0x0d9488), // Raw volcanic spring teal
+      colorEnd: new THREE.Color(0x0369a1), // Pressurized chlorinated drinking water
       weight: 0.82,
     },
   ];
 
   // 6 Regional Distribution Branch curves at X = +39.0 .. +42.4
   const branchZOffsets = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5];
-  const branchColors = [0x0ea5e9, 0x3b82f6, 0x6366f1, 0x10b981, 0xf59e0b, 0x14b8a6];
+  const branchColors = [0x0369a1, 0x1d4ed8, 0x3730a3, 0x0f766e, 0xb45309, 0x0e7490];
   branchZOffsets.forEach((bz, idx) => {
     segments.push({
       curve: new THREE.CatmullRomCurve3([
@@ -67,7 +67,7 @@ export function createFluidFlowSystem(budget: QualityBudget): FluidFlowSystemCon
         new THREE.Vector3(40.4, 1.15, bz),
         new THREE.Vector3(42.6, 1.15, bz),
       ]),
-      colorStart: new THREE.Color(0x38bdf8),
+      colorStart: new THREE.Color(0x0369a1),
       colorEnd: new THREE.Color(branchColors[idx] ?? 0x38bdf8),
       weight: 0.03,
     });

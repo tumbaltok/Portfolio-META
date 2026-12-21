@@ -33,9 +33,16 @@ export interface AppShellController {
   dispose: () => void;
 }
 
+const STAGE_NAMES: Readonly<Record<StageId, string>> = {
+  hulu: 'Hulu (Intake)',
+  pengolahan: 'Pengolahan & Pompa',
+  transmisi: 'Transmisi 97 KM',
+  hilir: 'Hilir (Distribusi)',
+};
+
 /**
- * Mounts and manages the interactive engineering HUD, process simulator controls,
- * 15-node component anatomy inspector, projected 3D pins, and factual KPBU modals.
+ * Mounts and manages the white architectural CAD HUD, hydraulic simulator controls,
+ * 15-node technical datasheet inspector, projected 3D pins, and factual KPBU modals.
  */
 export function initAppShell(
   getWorld: () => UmbulanWorldController | null
@@ -48,7 +55,7 @@ export function initAppShell(
   let scenarioStartMs = performance.now();
   let latestSnapshot = computeHydraulicSnapshot(controlsState, 0);
 
-  // Build Projected 3D Pin DOM Elements once
+  // Build Projected 3D Drafting Callout Pins
   const pinsOverlay = document.getElementById('pins-overlay');
   const pinElements = new Map<string, HTMLButtonElement>();
   if (pinsOverlay) {
@@ -69,7 +76,7 @@ export function initAppShell(
     }
   }
 
-  // Build Bottom 15-Node Scrubber Ribbon
+  // Build Bottom 15-Node Corridor Index Strip
   const nodeRibbon = document.getElementById('node-ribbon');
   const ribbonButtons = new Map<string, HTMLButtonElement>();
   if (nodeRibbon) {
@@ -78,7 +85,8 @@ export function initAppShell(
       const pill = document.createElement('button');
       pill.type = 'button';
       pill.className = 'ribbon-pill';
-      pill.textContent = `${node.code} • ${node.title.split('(')[0]!.trim().slice(0, 22)}`;
+      const shortTitle = node.title.split('(')[0]!.trim().slice(0, 20);
+      pill.textContent = `${node.code} ${shortTitle}`;
       pill.title = `${node.code}: ${node.title} (${node.kmLabel})`;
       pill.addEventListener('click', () => {
         selectNode(node.id, true);
@@ -88,10 +96,9 @@ export function initAppShell(
     }
   }
 
-  // Populate Corporate Profile & KPBU Business Flow Modal
   populateProfileModal();
 
-  // Stage & Overview Navigation Buttons
+  // Stage & Overview Navigation
   const overviewBtn = document.getElementById('btn-stage-overview');
   const stageBtns = document.querySelectorAll<HTMLButtonElement>('[data-stage-btn]');
 
@@ -136,12 +143,13 @@ export function initAppShell(
   });
 
   const tourBtn = document.getElementById('btn-toggle-tour');
+  const tourLabel = document.getElementById('lbl-tour-btn');
   let tourRunning = false;
   tourBtn?.addEventListener('click', () => {
     getWorld()?.setGuidedTour(!tourRunning);
   });
 
-  // Dock Collapse / Reopen Toggles
+  // Side Sheet Collapse / Reopen
   const dockLeft = document.getElementById('dock-left');
   const dockRight = document.getElementById('dock-right');
   const reopenLeft = document.getElementById('btn-reopen-left');
@@ -149,7 +157,7 @@ export function initAppShell(
 
   document.getElementById('btn-collapse-left')?.addEventListener('click', () => {
     dockLeft?.classList.add('is-collapsed');
-    if (reopenLeft) reopenLeft.style.display = 'block';
+    if (reopenLeft) reopenLeft.style.display = 'inline-flex';
   });
   reopenLeft?.addEventListener('click', () => {
     dockLeft?.classList.remove('is-collapsed');
@@ -158,11 +166,13 @@ export function initAppShell(
 
   document.getElementById('btn-collapse-right')?.addEventListener('click', () => {
     dockRight?.classList.add('is-collapsed');
-    if (reopenRight) reopenRight.style.display = 'block';
+    if (reopenRight) reopenRight.style.display = 'inline-flex';
   });
   reopenRight?.addEventListener('click', () => {
     dockRight?.classList.remove('is-collapsed');
     reopenRight.style.display = 'none';
+    pinElements.get(activeNodeId)?.classList.add('is-active');
+    ribbonButtons.get(activeNodeId)?.classList.add('is-active');
   });
 
   // Modals (18 Rumah Meter & KPBU Corporate Profile)
@@ -188,7 +198,7 @@ export function initAppShell(
     });
   });
 
-  // Inspector Prev / Next / Zoom Buttons
+  // Inspector Prev / Next / Focus Buttons
   document.getElementById('btn-prev-node')?.addEventListener('click', () => {
     const idx = INSPECTION_NODES.findIndex((n) => n.id === activeNodeId);
     const prevIdx = (idx - 1 + INSPECTION_NODES.length) % INSPECTION_NODES.length;
@@ -203,7 +213,7 @@ export function initAppShell(
     selectNode(activeNodeId, true);
   });
 
-  // Scenario Preset Buttons & Process Sliders
+  // Scenario Presets & Sliders
   const scenarioBtns = document.querySelectorAll<HTMLButtonElement>('[data-scenario]');
   scenarioBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -218,7 +228,6 @@ export function initAppShell(
   const bindRange = (id: string, onInput: (val: number) => void) => {
     const input = document.getElementById(id) as HTMLInputElement | null;
     input?.addEventListener('input', () => {
-      // Manual slider drag switches scenario back to operator normal control
       if (controlsState.scenario !== 'normal') {
         controlsState.scenario = 'normal';
         scenarioBtns.forEach((b) =>
@@ -242,7 +251,6 @@ export function initAppShell(
     activeNodeId = node.id;
     highlightStageButtons(node.stageId);
 
-    // Ensure right inspector is visible when user picks a component
     dockRight?.classList.remove('is-collapsed');
     if (reopenRight) reopenRight.style.display = 'none';
 
@@ -267,7 +275,7 @@ export function initAppShell(
       if (el) el.textContent = val;
     };
 
-    setTxt('scenario-banner', snap.scenarioBanner);
+    setTxt('scenario-banner', snap.scenarioBanner.replace(/•/g, '·'));
     setTxt(
       'lbl-ctrl-pumps',
       `${snap.mainActivePumps} Duty / ${snap.mainStandbyPumps} Stby`
@@ -286,23 +294,28 @@ export function initAppShell(
     );
     setTxt(
       'kpi-weir-sub',
-      `Limpas Weir: ${snap.overflowWeirLps.toLocaleString('id-ID')} L/s`
+      `Limpas: ${snap.overflowWeirLps.toLocaleString('id-ID')} L/s`
     );
     setTxt(
       'kpi-pressures',
       `${snap.mainDischargeBar.toFixed(1)} / ${snap.boosterDischargeBar.toFixed(1)} bar`
     );
-    setTxt('kpi-velocity-sub', `Kec. Pipa: ${snap.trunkVelocityMs.toFixed(2)} m/s`);
+    setTxt('kpi-velocity-sub', `Alir: ${snap.trunkVelocityMs.toFixed(2)} m/s`);
     setTxt(
       'kpi-power',
       `${(snap.mainPowerMw + snap.boosterPowerMw).toFixed(2)} MW`
     );
     setTxt(
       'kpi-amp-sub',
-      `${snap.panelCurrentAmp} A • ${snap.specificEnergyKwhM3.toFixed(3)} kWh/m³`
+      `${snap.panelCurrentAmp} A · ${snap.specificEnergyKwhM3.toFixed(3)} kWh/m³`
     );
     setTxt('kpi-chlorine', `${snap.terminalResidualCl2MgL.toFixed(2)} mg/L`);
     setTxt('kpi-surge-sub', `Surge: ${snap.surgeStateLabel}`);
+
+    // Update top-center live summary strip
+    setTxt('strip-flow', `${snap.capturedIntakeLps.toLocaleString('id-ID')} L/s`);
+    setTxt('strip-pressure', `${snap.mainDischargeBar.toFixed(1)} bar`);
+    setTxt('strip-pumps', `${snap.mainActivePumps}/9 Operasi`);
   }
 
   function renderContextualUnitLiveBox(
@@ -319,20 +332,20 @@ export function initAppShell(
       const optionsHtml = snap.offtakes
         .map(
           (o) =>
-            `<option value="${o.index}" ${o.index === rm.index ? 'selected' : ''}>${o.name} (KM ${o.km} • Ø${o.trunkDiameterMm})</option>`
+            `<option value="${o.index}" ${o.index === rm.index ? 'selected' : ''}>${o.name.replace('•', '·')} (KM ${o.km} · DN ${o.trunkDiameterMm})</option>`
         )
         .join('');
 
       liveBox.innerHTML = `
-        <div class="section-heading">TELEMETRI STASIUN RUMAH METER AKTIF</div>
-        <select id="rm-inline-select" style="width:100%;padding:6px 8px;border-radius:8px;background:#0f172a;color:#f1f5f9;border:1px solid rgba(56,189,248,0.4);font-size:11px;margin-bottom:8px;">
+        <div class="section-heading">Telemetri Stasiun Rumah Meter</div>
+        <select id="rm-inline-select" class="tech-select">
           ${optionsHtml}
         </select>
         <div class="kpi-grid">
           <div class="kpi-box"><span class="kpi-label">Debit Magmeter</span><span class="kpi-value">${rm.actualFlowLps} L/s</span><span class="kpi-sub">Desain: ${rm.designFlowLps} L/s</span></div>
-          <div class="kpi-box"><span class="kpi-label">Inlet → PRV Outlet</span><span class="kpi-value">${rm.liveInletBar} → ${rm.liveOutletBar} bar</span><span class="kpi-sub">Pipa Cabang Ø${rm.branchDiameterMm} mm</span></div>
-          <div class="kpi-box"><span class="kpi-label">Sisa Klor Bebas</span><span class="kpi-value">${rm.residualChlorineMgL} mg/L</span><span class="kpi-sub">Standar ≥ 0.20 mg/L</span></div>
-          <div class="kpi-box"><span class="kpi-label">Offtaker Curah</span><span class="kpi-value" style="font-size:11px;">${rm.status}</span><span class="kpi-sub">${rm.offtakerName}</span></div>
+          <div class="kpi-box"><span class="kpi-label">Inlet / PRV Outlet</span><span class="kpi-value">${rm.liveInletBar} → ${rm.liveOutletBar} bar</span><span class="kpi-sub">Cabang DN ${rm.branchDiameterMm}</span></div>
+          <div class="kpi-box"><span class="kpi-label">Residu Klor Bebas</span><span class="kpi-value">${rm.residualChlorineMgL} mg/L</span><span class="kpi-sub">Batas ≥ 0.20 mg/L</span></div>
+          <div class="kpi-box"><span class="kpi-label">Status Offtake</span><span class="kpi-value" style="font-size:11.5px;">${rm.status}</span><span class="kpi-sub">${rm.offtakerName}</span></div>
         </div>
       `;
       const sel = document.getElementById('rm-inline-select') as HTMLSelectElement | null;
@@ -346,28 +359,60 @@ export function initAppShell(
     let metrics: Array<[string, string, string]> = [];
     if (node.stageId === 'hulu') {
       metrics = [
-        ['Debit Sadap Masuk', `${snap.capturedIntakeLps.toLocaleString('id-ID')} L/s`, `Mata Air: ${snap.naturalSpringLps.toLocaleString('id-ID')} L/s`],
-        ['Bukaan Pintu Sadap', `${snap.sluiceGateOpenPct}%`, `Level Wet Well: ${snap.wetWellLevelM} m`],
+        [
+          'Debit Sadap Masuk',
+          `${snap.capturedIntakeLps.toLocaleString('id-ID')} L/s`,
+          `Sumber: ${snap.naturalSpringLps.toLocaleString('id-ID')} L/s`,
+        ],
+        [
+          'Bukaan Pintu Sadap',
+          `${snap.sluiceGateOpenPct}%`,
+          `Muka Wet Well: ${snap.wetWellLevelM} m`,
+        ],
       ];
     } else if (node.stageId === 'pengolahan') {
       metrics = [
-        ['Putaran & Tekanan', `${snap.pumpShaftRpm} RPM`, `Discharge: ${snap.mainDischargeBar} bar`],
-        ['Surge Air / Air Cushion', `${snap.surgeWaterFillPct}% / ${snap.surgeAirCushionPct}%`, `Cl₂ Clearwell: ${snap.clearwellCl2MgL} mg/L`],
+        [
+          'Putaran & Tekanan',
+          `${snap.pumpShaftRpm} RPM`,
+          `Header: ${snap.mainDischargeBar} bar`,
+        ],
+        [
+          'Rasio Air / Udara Surge',
+          `${snap.surgeWaterFillPct}% / ${snap.surgeAirCushionPct}%`,
+          `Cl₂ Clearwell: ${snap.clearwellCl2MgL} mg/L`,
+        ],
       ];
     } else if (node.stageId === 'transmisi') {
       metrics = [
-        ['Kecepatan & Proteksi', `${snap.trunkVelocityMs} m/s`, `ICCP: ${snap.iccpPotentialMv} mV CSE`],
-        ['Tekanan Booster', `${snap.boosterSuctionBar} → ${snap.boosterDischargeBar} bar`, `Air Valve: ${snap.airValveState}`],
+        [
+          'Kecepatan & Katodik',
+          `${snap.trunkVelocityMs} m/s`,
+          `ICCP: ${snap.iccpPotentialMv} mV CSE`,
+        ],
+        [
+          'Tekanan Booster',
+          `${snap.boosterSuctionBar} → ${snap.boosterDischargeBar} bar`,
+          `Katup Udara: ${snap.airValveState}`,
+        ],
       ];
     } else {
       metrics = [
-        ['Total Serah Terima', `${snap.totalDeliveredLps.toLocaleString('id-ID')} L/s`, `Level GFS Tank: ${snap.gfsReservoirFillPct}%`],
-        ['Sisa Klor Hilir Akhir', `${snap.terminalResidualCl2MgL} mg/L`, 'Memenuhi Permenkes 2/2023'],
+        [
+          'Total Serah Terima',
+          `${snap.totalDeliveredLps.toLocaleString('id-ID')} L/s`,
+          `Level GFS: ${snap.gfsReservoirFillPct}%`,
+        ],
+        [
+          'Residu Klor Akhir',
+          `${snap.terminalResidualCl2MgL} mg/L`,
+          'Permenkes No. 2/2023',
+        ],
       ];
     }
 
     liveBox.innerHTML = `
-      <div class="section-heading">PEMBACAAN OPERASIONAL UNIT REAL-TIME</div>
+      <div class="section-heading">Telemetri Unit</div>
       <div class="kpi-grid">
         ${metrics
           .map(
@@ -387,14 +432,15 @@ export function initAppShell(
     const stageObj = OPERATIONAL_STAGES.find((s) => s.id === node.stageId);
     const kicker = document.getElementById('inspector-stage-kicker');
     if (kicker) {
-      kicker.textContent = `TITIK INSPEKSI ${String(node.order).padStart(2, '0')} / ${INSPECTION_NODES.length} • ${stageObj?.id.toUpperCase() ?? ''}`;
+      const stageLabel = stageObj ? STAGE_NAMES[stageObj.id] : '';
+      kicker.textContent = `Unit ${String(node.order).padStart(2, '0')} / ${INSPECTION_NODES.length} · ${stageLabel}`;
     }
 
     const titleEl = document.getElementById('inspector-title');
     if (titleEl) titleEl.textContent = node.title;
 
     const subEl = document.getElementById('inspector-subtitle');
-    if (subEl) subEl.textContent = node.subtitle;
+    if (subEl) subEl.textContent = node.subtitle.replace(/•/g, '·');
 
     const badgesEl = document.getElementById('inspector-badges');
     if (badgesEl) {
@@ -414,11 +460,14 @@ export function initAppShell(
     if (partsEl) {
       partsEl.innerHTML = node.mechanicalParts
         .map(
-          (p) => `
+          (p, index) => `
           <div class="part-item">
-            <div class="part-name">${p.name}</div>
-            <div class="part-role">${p.role}</div>
-            <div class="part-spec">${p.spec}</div>
+            <div class="part-idx">${String(index + 1).padStart(2, '0')}</div>
+            <div>
+              <div class="part-name">${p.name}</div>
+              <div class="part-role">${p.role}</div>
+              <div class="part-spec">${p.spec.replace(/•/g, '·')}</div>
+            </div>
           </div>`
         )
         .join('');
@@ -427,7 +476,7 @@ export function initAppShell(
     const specsTbody = document.getElementById('inspector-specs-tbody');
     if (specsTbody) {
       specsTbody.innerHTML = Object.entries(node.technicalSpecs)
-        .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+        .map(([k, v]) => `<tr><td>${k}</td><td>${v.replace(/•/g, '·')}</td></tr>`)
         .join('');
     }
 
@@ -451,12 +500,12 @@ export function initAppShell(
       allocGrid.innerHTML = snap.regions
         .map(
           (r) => `
-          <div class="panel-card" style="border-left: 3px solid ${r.colorHex};">
+          <div class="alloc-card" style="border-left: 3px solid ${r.colorHex};">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:12px;color:#fff;">${r.label}</strong>
+              <strong style="font-size:12px;color:var(--ink-primary);">${r.label}</strong>
               <span class="badge-chip">${r.fulfillmentPct}%</span>
             </div>
-            <div style="font-family:var(--font-mono);font-size:14px;font-weight:800;color:#7dd3fc;margin-top:4px;">
+            <div style="font-family:var(--font-mono);font-size:13.5px;font-weight:700;color:var(--accent-cobalt);margin-top:4px;">
               ${r.actualLps.toLocaleString('id-ID')} / ${r.designLps.toLocaleString('id-ID')} L/s
             </div>
           </div>`
@@ -470,16 +519,16 @@ export function initAppShell(
         .map(
           (o) => `
           <div class="rm-tile ${o.index === controlsState.selectedRmIndex ? 'is-selected' : ''}" data-rm-tile="${o.index}">
-            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:#38bdf8;font-weight:700;">
-              <span>${o.code} • KM ${o.km}</span>
-              <span>Ø${o.trunkDiameterMm} mm</span>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--accent-cobalt);font-weight:600;">
+              <span>${o.code} · KM ${o.km}</span>
+              <span>DN ${o.trunkDiameterMm}</span>
             </div>
-            <div style="font-size:12px;font-weight:700;color:#fff;margin-top:3px;">${o.name}</div>
-            <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">${o.offtakerName}</div>
-            <div style="display:flex;justify-content:space-between;margin-top:7px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.14);font-family:var(--font-mono);font-size:10.5px;">
-              <span style="color:#e2e8f0;"><strong>${o.actualFlowLps}</strong> L/s</span>
-              <span style="color:#7dd3fc;">${o.liveInletBar}→${o.liveOutletBar} bar</span>
-              <span style="color:#6ee7b7;">${o.residualChlorineMgL} mg/L</span>
+            <div style="font-size:12px;font-weight:600;color:var(--ink-primary);margin-top:3px;">${o.name.replace('•', '·')}</div>
+            <div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px;">${o.offtakerName}</div>
+            <div style="display:flex;justify-content:space-between;margin-top:7px;padding-top:6px;border-top:1px solid var(--border-hairline);font-family:var(--font-mono);font-size:10.5px;">
+              <span style="color:var(--ink-primary);"><strong>${o.actualFlowLps}</strong> L/s</span>
+              <span style="color:var(--ink-secondary);">${o.liveInletBar}→${o.liveOutletBar} bar</span>
+              <span style="color:var(--status-ok);">${o.residualChlorineMgL} mg/L</span>
             </div>
           </div>`
         )
@@ -501,34 +550,37 @@ export function initAppShell(
     const fg = COMPANY_PROFILE.financialAndGovernance;
     body.innerHTML = `
       <div class="info-columns">
-        <div class="panel-card">
-          <div class="section-heading">PROFIL BADAN USAHA PELAKSANA (BUP)</div>
-          <p class="body-copy"><strong>${COMPANY_PROFILE.legalName}</strong> (${COMPANY_PROFILE.incorporationDeed}) merupakan perusahaan konsorsium khusus (SPV) pelaksana Proyek Strategis Nasional KPBU SPAM Regional Umbulan yang diresmikan pada <strong>${COMPANY_PROFILE.inauguration}</strong>.</p>
+        <div class="info-sheet">
+          <div class="section-heading">Profil Badan Usaha Pelaksana (BUP)</div>
+          <p class="body-copy"><strong>${COMPANY_PROFILE.legalName}</strong> (${COMPANY_PROFILE.incorporationDeed}) merupakan perusahaan konsorsium pelaksana Proyek Strategis Nasional KPBU SPAM Regional Umbulan yang diresmikan pada <strong>${COMPANY_PROFILE.inauguration}</strong>.</p>
           <div class="parts-list" style="margin-top:10px;">
             ${COMPANY_PROFILE.shareholders
               .map(
-                (s) => `
+                (s, idx) => `
               <div class="part-item">
-                <div class="part-name">${s.entity} — ${s.ownershipPercent}%</div>
-                <div class="part-role">${s.role}</div>
+                <div class="part-idx">0${idx + 1}</div>
+                <div>
+                  <div class="part-name">${s.entity} — ${s.ownershipPercent}%</div>
+                  <div class="part-role">${s.role}</div>
+                </div>
               </div>`
               )
               .join('')}
           </div>
         </div>
 
-        <div class="panel-card">
-          <div class="section-heading">STRUKTUR KPBU BOT &amp; PROSES BISNIS AIR CURAH</div>
+        <div class="info-sheet">
+          <div class="section-heading">Struktur KPBU BOT &amp; Skema Air Minum Curah</div>
           <table class="spec-table">
             <tbody>
               <tr><td>Skema Konsesi</td><td>${COMPANY_PROFILE.concessionScheme}</td></tr>
               <tr><td>PJPK</td><td>${fg.pjpk}</td></tr>
               <tr><td>Offtaker Regional</td><td>${fg.bulkOfftaker}</td></tr>
               <tr><td>Nilai Investasi &amp; VGF</td><td>${fg.totalInvestment} (VGF ${fg.viabilityGapFund})</td></tr>
-              <tr><td>Penjaminan &amp; Kreditur</td><td>${fg.guaranteeProvider} • ${fg.lenders}</td></tr>
+              <tr><td>Penjaminan &amp; Kreditur</td><td>${fg.guaranteeProvider} · ${fg.lenders}</td></tr>
               <tr><td>Model Pendapatan</td><td>${fg.revenueModel}</td></tr>
-              <tr><td>Baku Mutu Air Minum</td><td>${fg.qualityStandard}</td></tr>
-              <tr><td>Kantor Pusat &amp; Plant</td><td>${COMPANY_PROFILE.headOffice} • ${COMPANY_PROFILE.plantLocation}</td></tr>
+              <tr><td>Standar Mutu Air</td><td>${fg.qualityStandard}</td></tr>
+              <tr><td>Lokasi Operasi</td><td>${COMPANY_PROFILE.headOffice} · ${COMPANY_PROFILE.plantLocation}</td></tr>
             </tbody>
           </table>
         </div>
@@ -536,14 +588,12 @@ export function initAppShell(
     `;
   }
 
-  // Periodic Simulation Timer (updates dynamic scenarios like Start-Up & Water Hammer smoothly)
   function refreshSimulationTick(): void {
     const elapsedSec = (performance.now() - scenarioStartMs) / 1000;
     latestSnapshot = computeHydraulicSnapshot(controlsState, elapsedSec);
     renderLeftKpis(latestSnapshot);
     const activeNode = INSPECTION_NODES.find((n) => n.id === activeNodeId);
     if (activeNode) {
-      // Avoid overwriting open <select> dropdown focus while user interacts with RM selector
       const activeTag = document.activeElement?.id;
       if (activeTag !== 'rm-inline-select') {
         renderContextualUnitLiveBox(activeNode, latestSnapshot);
@@ -558,11 +608,9 @@ export function initAppShell(
     }
   }, 240);
 
-  // Initial UI render
+  // Initial populate: keep BOTH side panels closed by default until user interacts
   renderLeftKpis(latestSnapshot);
   renderInspector(INSPECTION_NODES[0]!, latestSnapshot);
-  pinElements.get(activeNodeId)?.classList.add('is-active');
-  ribbonButtons.get(activeNodeId)?.classList.add('is-active');
 
   return {
     onNodeSelectedFrom3D: (nodeId: string) => {
@@ -593,15 +641,15 @@ export function initAppShell(
     },
     onTourStateChanged: (running: boolean) => {
       tourRunning = running;
-      if (tourBtn) {
-        tourBtn.classList.toggle('is-active', running);
-        tourBtn.textContent = running ? '⏸ Hentikan Tur' : '▶ Tur Hulu → Hilir';
+      tourBtn?.classList.toggle('is-active', running);
+      if (tourLabel) {
+        tourLabel.textContent = running ? 'Hentikan Tur' : 'Tur Hulu–Hilir';
       }
     },
     updatePerfStats: (stats) => {
       const el = document.getElementById('perf-readout');
       if (el) {
-        el.textContent = `Three.js ${stats.tier} • ${stats.fps} FPS • ${stats.drawCalls} Draw Calls • ${(stats.triangles / 1000).toFixed(1)}k Tris`;
+        el.textContent = `WebGL ${stats.tier} · ${stats.fps} FPS · ${(stats.triangles / 1000).toFixed(1)}k Tris`;
       }
     },
     getControls: () => ({ ...controlsState }),
